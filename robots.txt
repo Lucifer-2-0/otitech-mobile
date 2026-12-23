@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-
-Disallow: /admin/
-Disallow: /seller/
-Disallow: /api/
-Disallow: /backend/
-
-Sitemap: https://otitech.com/sitemap.xml
