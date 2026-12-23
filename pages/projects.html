@@ -3,9 +3,10 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=0.7">
     <meta name="description" content="View OTI-TECH's portfolio of residential, commercial, mixed-use and renovation projects across Nigeria.">
     <meta name="theme-color" content="#24104f">
+    <script src="../js/theme-init.js"></script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Our Projects | OTI-TECH">
     <meta property="og:description" content="Explore OTI-TECH's completed and ongoing projects in design, construction and project support.">
@@ -13,17 +14,18 @@
     <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/coastal-editorial.css">
-    <meta name="otitech-api-base" content="https://otitech-api-prod.fly.dev/api/v1">
+    <link rel="stylesheet" href="../css/theme.css">
+    <meta name="otitech-api-base" content="/api/v1">
     <script type="module">
         import { navigationHTML, initNavigation } from '../components/navigation.js';
         import { footerHTML } from '../components/footer.js';
         import { whatsAppButtonHTML } from '../components/whatsapp-button.js';
-        import { breadcrumbJsonLd, renderJsonLd } from '../components/json-ld.js';
+        import { breadcrumbJsonLd, injectJsonLd } from '../components/json-ld.js';
         document.documentElement.classList.add('js-enabled');
-        document.write(renderJsonLd(breadcrumbJsonLd([
+        injectJsonLd(breadcrumbJsonLd([
           { name: 'Home', url: 'https://otitech.com/' },
           { name: 'Projects', url: 'https://otitech.com/pages/projects.html' }
-        ])));
+        ]));
     </script>
 </head>
 
@@ -35,15 +37,13 @@
                 <div class="wrap navin">
                     <a class="logo" href="../index.html" aria-label="OTI-TECH Home"><span class="logo-text">OTI-TECH</span></a>
                     <nav id="main-nav" aria-label="Main navigation">
-                        <a href="../index.html">Home</a>
-                        <a href="pages/services.html">Services</a>
-                        <a href="build-cost.html">Build Cost</a>
-                        <a href="pages/properties.html">Properties</a>
-                        <a href="pages/projects.html">Projects</a>
-                        <a href="pages/about.html">About</a>
-                        <a href="pages/contact.html">Contact</a>
-                        <a href="../index.html#contact" class="nav-cta">Get a Quote</a>
-                    </nav>
+            <a href="../pages/services.html">Services</a>
+            <a href="../pages/build-cost.html">Build Cost</a>
+            <a href="../pages/properties.html">Properties</a>
+            <a href="../pages/projects.html">Projects</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/contact.html">Contact</a>
+        </nav>
                 </div>
             </header>
         </noscript>
@@ -60,10 +60,6 @@
                 <p class="eyebrow">Project Portfolio</p>
                 <h1 id="page-title">Spaces we've helped <span>bring to life.</span></h1>
                 <p>Explore selected residential, commercial, mixed-use and renovation projects representing the work OTI-TECH delivers.</p>
-                <div class="page-hero-actions">
-                    <a class="btn btn-primary" href="#filter-title">View Projects <span class="btn-arrow" aria-hidden="true">→</span></a>
-                    <a class="btn btn-whatsapp" href="https://wa.me/2349017017156?text=Hello%20OTI-TECH%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Discuss Project <span class="btn-arrow" aria-hidden="true">→</span></a>
-                </div>
             </div>
         </section>
 
@@ -125,14 +121,7 @@
             </div>
         </section>
 
-        <section class="page-cta-section">
-            <div class="wrap page-cta">
-                <p class="eyebrow">Have a project in mind?</p>
-                <h2>Let's discuss what you're building.</h2>
-                <p>Whether it's a home, commercial space, or renovation, we're ready to help you plan the next step.</p>
-                <a class="btn page-cta-button" href="../index.html#contact">Start a Conversation <span aria-hidden="true">→</span></a>
-            </div>
-        </section>
+        
     </main>
 
     <div id="footer-placeholder"></div>
@@ -146,8 +135,6 @@
         import { whatsAppButtonHTML } from '../components/whatsapp-button.js';
         document.getElementById('whatsapp-placeholder').innerHTML = whatsAppButtonHTML('Hello OTI-TECH, I would like to discuss a project.');
     </script>
-
-    <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/projects.js"></script>
 </body>
 

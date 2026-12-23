@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="Verify your OTI-TECH seller account email address.">
+    <meta name="theme-color" content="#24104f">
+    <title>Verify email | OTI-TECH Seller Portal</title>
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/seller.css">
+    <meta name="otitech-api-base" content="/api/v1">
+</head>
+<body class="seller-page">
+    <header class="seller-topbar">
+        <a class="seller-brand" href="../index.html">OTI-TECH</a>
+        <a href="index.html">Seller sign in</a>
+    </header>
+    <main class="seller-auth-layout">
+        <section class="seller-auth-card" aria-labelledby="verify-title">
+            <p class="seller-eyebrow">ACCOUNT SECURITY</p>
+            <h1 id="verify-title">Verify your email address</h1>
+            <p id="verifyStatus" role="status" aria-live="polite">Checking your verification link…</p>
+            <form id="resendVerificationForm" class="seller-form" hidden>
+                <label class="seller-field">Email address<input name="email" type="email" maxlength="255" autocomplete="email" required></label>
+                <button class="btn btn-primary" type="submit">Send another verification link</button>
+            </form>
+        </section>
+    </main>
+    <script type="module" src="js/verify-email.js"></script>
+</body>
+</html>

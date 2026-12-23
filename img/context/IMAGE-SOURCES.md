@@ -1,8 +1,21 @@
 # Image sources
 
-Site imagery is stored locally so production pages do not depend on stock-photo hosts at runtime. Photos are representative illustrations, not verified OTI-TECH projects or available listings.
+Most site imagery is stored locally. The Hire an Architect gallery loads six Unsplash photos remotely and falls back to local illustrations if they cannot load. Photos are representative illustrations, not verified OTI-TECH projects or available listings.
 
 Unsplash photos are available under the [Unsplash License](https://unsplash.com/license). Pexels photos are available under the [Pexels License](https://www.pexels.com/license/). The links below identify the source pages used.
+
+## Hire an Architect gallery
+
+These remote photos are linked to their source pages. They are served from Unsplash at runtime; matching local fallback images keep the gallery visible when the external host is unavailable.
+
+| Stage | Photographer | Source | Local fallback |
+| --- | --- | --- | --- |
+| Planning | SOHAM BANERJEE | [Unsplash photo](https://unsplash.com/photos/a-person-is-drawing-a-floor-plan-on-a-piece-of-paper-4ZuD2HzSGi0) | `architect-sketch.webp` |
+| Design model | Eliézer Fernandes | [Unsplash photo](https://unsplash.com/photos/architectural-model-of-a-modern-building-with-landscaping-HvshRZwA6io) | `project-support-team.jpg` |
+| Foundation | Oliver Streit | [Unsplash photo](https://unsplash.com/photos/construction-workers-building-a-large-foundation-O-o68r6Drp8) | `construction-site.webp` |
+| Site coordination | Adriane Chaves | [Unsplash photo](https://unsplash.com/photos/construction-site-with-unfinished-buildings-and-cranes-bHplTS0DkZU) | `heritage-renovation.webp` |
+| Construction detail | Tao Yuan | [Unsplash photo](https://unsplash.com/photos/unfinished-concrete-building-with-red-safety-railings-wzD9d-4oPwU) | `urban-building.webp` |
+| Completed home | Ralph Florent | [Unsplash photo](https://unsplash.com/photos/modern-suburban-house-with-a-green-lawn-and-trees-8raBQjkbTJA) | `family-house.webp` |
 
 | Local file | Source |
 | --- | --- |

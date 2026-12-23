@@ -1,5 +1,4 @@
 import { authApi, mediaApi, propertiesApi } from '../../js/api.js';
-import { getPublicUrl, uploadAsset } from '../../js/supabase.js';
 
 const ACCESS_TOKEN_KEY = 'otitech_access_token';
 const REFRESH_TOKEN_KEY = 'otitech_refresh_token';
@@ -10,7 +9,6 @@ const listingsStatus = document.querySelector('#sellerListingsStatus');
 const listingsContainer = document.querySelector('#sellerListings');
 const cancelEdit = document.querySelector('#cancelListingEdit');
 let currentUser;
-let mediaProvider;
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -84,36 +82,11 @@ const loadListings = async () => {
     }
 };
 
-const getMediaProvider = async () => {
-    if (mediaProvider) return mediaProvider;
-    const response = await mediaApi.storageStatus();
-    mediaProvider = response.data?.provider || 'local';
-    return mediaProvider;
-};
-
 const uploadPhoto = async (propertyId, file, title) => {
-    const provider = await getMediaProvider();
-    const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').slice(-120) || 'photo';
-    const uniqueId = globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
-    const path = 'properties/' + propertyId + '/' + uniqueId + '-' + safeName;
-    let url;
-    if (provider === 'supabase') {
-        const { error } = await uploadAsset(file, 'otitech-assets', path);
-        if (error) throw error;
-        url = getPublicUrl('otitech-assets', path);
-    } else if (provider === 's3') {
-        const response = await mediaApi.presignedUpload({ prefix: 'properties', fileName: file.name, contentType: file.type });
-        const upload = response.data;
-        const result = await fetch(upload.uploadUrl, {
-            method: upload.method || 'PUT',
-            headers: upload.headers || { 'Content-Type': file.type },
-            body: file,
-        });
-        if (!result.ok) throw new Error('Photo upload failed. Check the storage bucket CORS settings.');
-        url = upload.publicUrl;
-    } else {
-        throw new Error('Property photo storage is not configured. Set STORAGE_PROVIDER to supabase or s3.');
-    }
+    const storage = await mediaApi.storageStatus();
+    if (!storage.data?.configured) throw new Error('Property photo storage is not configured on the server.');
+    const response = await mediaApi.uploadImage('properties', propertyId, file);
+    const url = response.data.url;
     await mediaApi.addPropertyImage(propertyId, {
         url,
         altText: 'Property photo: ' + title,
@@ -177,7 +150,8 @@ cancelEdit.addEventListener('click', () => {
     formStatus.textContent = '';
 });
 document.querySelector('#refreshListings').addEventListener('click', loadListings);
-document.querySelector('#sellerLogout').addEventListener('click', () => {
+document.querySelector('#sellerLogout').addEventListener('click', async () => {
+    try { await authApi.logout(); } catch { /* Clear this browser session even if the API is unavailable. */ }
     sessionStorage.removeItem(ACCESS_TOKEN_KEY);
     sessionStorage.removeItem(REFRESH_TOKEN_KEY);
     window.location.replace('index.html');

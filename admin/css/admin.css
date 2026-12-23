@@ -20,7 +20,7 @@ body[data-page^="admin-"] {
 
 body[data-page^="admin-"] .btn {
     display: inline-flex;
-    min-height: 2.45rem;
+    min-height: 2.75rem;
     align-items: center;
     justify-content: center;
     gap: .4rem;
@@ -96,7 +96,7 @@ body[data-page="admin-login"] .admin-login-submit:focus-visible { background: #3
 .admin-logo-link { display: flex; min-width: 0; align-items: center; gap: .7rem; color: #fff; text-decoration: none; font-weight: 700; }
 .admin-logo-link svg { flex: 0 0 auto; }
 .admin-logo-text { overflow: hidden; white-space: nowrap; }
-.admin-sidebar-toggle, .admin-mobile-menu-btn, .admin-icon-button { display: grid; place-items: center; border: 0; cursor: pointer; }
+.admin-sidebar-toggle, .admin-mobile-menu-btn, .admin-icon-button { display: grid; min-width: 44px; min-height: 44px; place-items: center; border: 0; cursor: pointer; }
 .admin-sidebar-toggle { width: 2.25rem; height: 2.25rem; border-radius: .65rem; background: rgb(255 255 255 / 9%); color: #fff; }
 .admin-sidebar-toggle:hover, .admin-sidebar-toggle:focus-visible { background: rgb(255 255 255 / 17%); }
 .admin-sidebar-nav { display: flex; min-height: 0; flex: 1; flex-direction: column; }
@@ -322,7 +322,7 @@ body[data-page="admin-login"] .admin-login-submit:focus-visible { background: #3
 
 .admin-csv-preview { margin-top: 1rem; }
 .admin-csv-preview h3 { margin: 0 0 .75rem; color: var(--admin-ink); font-size: 1rem; }
-.admin-table-wrap { border: 1px solid var(--admin-line); border-radius: .55rem; overflow: hidden; }
+.admin-table-wrap { max-width: 100%; border: 1px solid var(--admin-line); border-radius: .55rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
 .admin-table th, .admin-table td { padding: .45rem .6rem; border-bottom: 1px solid var(--admin-line); text-align: left; }
 .admin-table th { color: var(--admin-muted); font-weight: 700; background: #f8f6fa; }
@@ -337,4 +337,7 @@ body[data-page="admin-login"] .admin-login-submit:focus-visible { background: #3
     .admin-page-toolbar { flex-direction: column; }
     .admin-toolbar-actions { width: 100%; }
     .admin-toolbar-actions .btn { width: 100%; }
+    .admin-table-wrap .admin-table,
+    .admin-user-table-wrap .admin-table { min-width: 620px; }
+    .admin-image-edit input { min-height: 44px; font-size: 16px; }
 }

@@ -51,6 +51,12 @@ signInForm.addEventListener('submit', async (event) => {
         window.location.replace('dashboard.html');
     } catch (error) {
         status.textContent = error.message;
+        if (error.data?.error?.code === 'EMAIL_NOT_VERIFIED') {
+            const verifyLink = document.createElement('a');
+            verifyLink.href = 'verify-email.html';
+            verifyLink.textContent = ' Request a verification email';
+            status.append(verifyLink);
+        }
     } finally {
         button.disabled = false;
     }
@@ -69,8 +75,8 @@ registerForm.addEventListener('submit', async (event) => {
             email: data.get('email').toString().trim(),
             password: data.get('password').toString(),
         });
-        saveSession(response.data);
-        window.location.replace('dashboard.html');
+        registerForm.reset();
+        status.textContent = response.message || 'Check your email for a verification link before signing in.';
     } catch (error) {
         status.textContent = error.message;
     } finally {

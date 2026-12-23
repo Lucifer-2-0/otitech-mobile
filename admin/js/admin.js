@@ -7,7 +7,7 @@ import {
     projectsApi,
     settingsApi,
 } from '../../js/api.js';
-import { supabase, getCurrentUser, signOut as supabaseSignOut, getSession, uploadAsset, getPublicUrl } from '../../js/supabase.js';
+import { supabase, getCurrentUser, signOut as supabaseSignOut, getSession } from '../../js/supabase.js';
 
 const Papa = window.Papa;
 const ACCESS_TOKEN_KEY = 'otitech_access_token';
@@ -131,6 +131,7 @@ const bindSidebar = () => {
 };
 
 const logout = async () => {
+    try { await authApi.logout(); } catch { /* Clear this browser session even if the API is unavailable. */ }
     await supabaseSignOut();
     sessionStorage.removeItem(ACCESS_TOKEN_KEY);
     sessionStorage.removeItem(REFRESH_TOKEN_KEY);
@@ -432,40 +433,12 @@ const imageApiFor = (kind) => kind === 'property'
     ? { list: mediaApi.propertyImages, add: mediaApi.addPropertyImage, update: mediaApi.updatePropertyImage, delete: mediaApi.deletePropertyImage }
     : { list: mediaApi.projectImages, add: mediaApi.addProjectImage, update: mediaApi.updateProjectImage, delete: mediaApi.deleteProjectImage };
 
-let mediaStorageProvider;
-const getMediaStorageProvider = async () => {
-    if (mediaStorageProvider) return mediaStorageProvider;
-    const response = await mediaApi.storageStatus();
-    mediaStorageProvider = response.data?.provider || 'local';
-    return mediaStorageProvider;
-};
-
 const uploadImageFile = async (kind, id, file) => {
-    const provider = await getMediaStorageProvider();
     const prefix = kind === 'property' ? 'properties' : 'projects';
-    const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').slice(-120) || 'image';
-    const uniqueId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const path = `${prefix}/${id}/${uniqueId}-${safeName}`;
-
-    if (provider === 'supabase') {
-        const { error } = await uploadAsset(file, 'otitech-assets', path);
-        if (error) throw error;
-        return { url: getPublicUrl('otitech-assets', path), storagePath: path };
-    }
-
-    if (provider === 's3') {
-        const response = await mediaApi.presignedUpload({ prefix, fileName: file.name, contentType: file.type });
-        const upload = response.data;
-        const result = await fetch(upload.uploadUrl, {
-            method: upload.method || 'PUT',
-            headers: upload.headers || { 'Content-Type': file.type },
-            body: file,
-        });
-        if (!result.ok) throw new Error(`Storage upload failed (HTTP ${result.status}). Check the storage bucket CORS settings.`);
-        return { url: upload.publicUrl, storagePath: upload.key };
-    }
-
-    throw new Error('Image storage is not configured. Set STORAGE_PROVIDER to supabase or s3.');
+    const storage = await mediaApi.storageStatus();
+    if (!storage.data?.configured) throw new Error('Image storage is not configured on the server.');
+    const response = await mediaApi.uploadImage(prefix, id, file);
+    return { url: response.data.url };
 };
 
 const loadImageManager = async (container, kind, id) => {

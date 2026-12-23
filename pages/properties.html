@@ -3,9 +3,10 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=0.7">
     <meta name="description" content="Browse OTI-TECH property listings with advanced search and filtering. Find land, houses, apartments and commercial properties for sale or rent.">
     <meta name="theme-color" content="#24104f">
+    <script src="../js/theme-init.js"></script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Properties | OTI-TECH">
     <meta property="og:description" content="Explore OTI-TECH property listings. Filter by type, purpose, status, location and price.">
@@ -13,17 +14,18 @@
     <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/coastal-editorial.css">
-    <meta name="otitech-api-base" content="https://otitech-api-prod.fly.dev/api/v1">
+    <link rel="stylesheet" href="../css/theme.css">
+    <meta name="otitech-api-base" content="/api/v1">
     <script type="module">
         import { navigationHTML, initNavigation } from '../components/navigation.js';
         import { footerHTML } from '../components/footer.js';
         import { whatsAppButtonHTML } from '../components/whatsapp-button.js';
-        import { breadcrumbJsonLd, renderJsonLd } from '../components/json-ld.js';
+        import { breadcrumbJsonLd, injectJsonLd } from '../components/json-ld.js';
         document.documentElement.classList.add('js-enabled');
-        document.write(renderJsonLd(breadcrumbJsonLd([
+        injectJsonLd(breadcrumbJsonLd([
           { name: 'Home', url: 'https://otitech.com/' },
           { name: 'Properties', url: 'https://otitech.com/pages/properties.html' }
-        ])));
+        ]));
     </script>
 </head>
 
@@ -35,15 +37,13 @@
                 <div class="wrap navin">
                     <a class="logo" href="../index.html" aria-label="OTI-TECH Home"><span class="logo-text">OTI-TECH</span></a>
                     <nav id="main-nav" aria-label="Main navigation">
-                        <a href="../index.html">Home</a>
-                        <a href="pages/services.html">Services</a>
-                        <a href="build-cost.html">Build Cost</a>
-                        <a href="pages/properties.html">Properties</a>
-                        <a href="pages/projects.html">Projects</a>
-                        <a href="pages/about.html">About</a>
-                        <a href="pages/contact.html">Contact</a>
-                        <a href="../index.html#contact" class="nav-cta">Get a Quote</a>
-                    </nav>
+            <a href="../pages/services.html">Services</a>
+            <a href="../pages/build-cost.html">Build Cost</a>
+            <a href="../pages/properties.html">Properties</a>
+            <a href="../pages/projects.html">Projects</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/contact.html">Contact</a>
+        </nav>
                 </div>
             </header>
         </noscript>
@@ -61,8 +61,7 @@
                 <h1 id="page-title">Find the right <span>property.</span></h1>
                 <p>Browse our current listings. All properties are illustrative samples until live inventory is connected.</p>
                 <div class="page-hero-actions">
-                    <a class="btn btn-primary" href="#listing-title">Browse Listings <span class="btn-arrow" aria-hidden="true">→</span></a>
-                    <a class="btn btn-whatsapp" href="https://wa.me/2349017017156?text=Hello%20OTI-TECH%2C%20I%20would%20like%20to%20make%20a%20property%20enquiry." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span class="btn-arrow" aria-hidden="true">→</span></a>
+                    <a class="btn btn-secondary" href="../seller/index.html">List a Property <span class="btn-arrow" aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -153,12 +152,8 @@
         import { whatsAppButtonHTML } from '../components/whatsapp-button.js';
         document.getElementById('whatsapp-placeholder').innerHTML = whatsAppButtonHTML('Hello OTI-TECH, I would like to make a property enquiry.');
     </script>
-
-    <script type="module" src="../js/main.js"></script>
     <script type="module" src="../js/properties.js"></script>
     </script>
-
-    <script type="module" src="../js/main.js"></script>
 </body>
 
 </html>

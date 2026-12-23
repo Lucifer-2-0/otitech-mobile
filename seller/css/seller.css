@@ -15,11 +15,11 @@
 .seller-auth-card, .seller-panel, .seller-review-note, .seller-listing-card { padding: clamp(1.15rem, 3vw, 1.75rem); border: 1px solid #e7e3ee; border-radius: 1rem; background: #fff; box-shadow: 0 10px 30px rgb(40 24 80 / 5%); }
 .seller-auth-card h2, .seller-panel h2, .seller-review-note h2, .seller-section-heading h2 { margin: .3rem 0 .5rem; color: #2b1955; font-size: 1.35rem; }
 .seller-auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; margin: -.2rem 0 1.4rem; padding: .25rem; border-radius: .7rem; background: #f1eef7; }
-.seller-auth-tabs button { min-height: 2.65rem; border: 0; border-radius: .5rem; background: transparent; color: #615b71; font: inherit; font-weight: 700; cursor: pointer; }
+.seller-auth-tabs button { min-height: 2.75rem; border: 0; border-radius: .5rem; background: transparent; color: #615b71; font: inherit; font-weight: 700; cursor: pointer; }
 .seller-auth-tabs button.is-active { background: #fff; color: #351d6b; box-shadow: 0 2px 8px rgb(25 18 45 / 9%); }
 .seller-form { display: grid; gap: .9rem; margin-top: 1rem; }
 .seller-field { display: grid; min-width: 0; gap: .38rem; color: #403c50; font-size: .82rem; font-weight: 700; }
-.seller-field input, .seller-field select, .seller-field textarea { width: 100%; min-height: 2.7rem; padding: .65rem .75rem; border: 1px solid #dcd8e7; border-radius: .55rem; background: #fff; color: #252239; font: inherit; font-size: .92rem; }
+.seller-field input, .seller-field select, .seller-field textarea { width: 100%; min-height: 2.75rem; padding: .65rem .75rem; border: 1px solid #dcd8e7; border-radius: .55rem; background: #fff; color: #252239; font: inherit; font-size: .92rem; }
 .seller-field textarea { min-height: 6rem; resize: vertical; }
 .seller-field input:focus, .seller-field select:focus, .seller-field textarea:focus { outline: 3px solid rgb(75 35 152 / 18%); border-color: #4b2398; }
 .seller-field small, .seller-form small { color: #767285; font-size: .75rem; font-weight: 400; }
@@ -64,6 +64,12 @@
     .seller-form-row { grid-template-columns: 1fr; }
     .seller-auth-layout, .seller-dashboard { width: min(100% - 1.25rem, 1160px); }
     .seller-section-heading { align-items: flex-start; }
+}
+
+@media (max-width: 760px) {
+    .seller-field input,
+    .seller-field select,
+    .seller-field textarea { font-size: 16px; }
 }
 
 /* Architectural seller landing page */

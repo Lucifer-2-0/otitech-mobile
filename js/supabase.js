@@ -1,45 +1,39 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
 // Supabase configuration - read from meta tags
-const SUPABASE_URL = document.querySelector('meta[name="supabase-url"]')?.content || 
-    'https://kmeqjvhscqjisososezt.supabase.co';
+const SUPABASE_URL = document.querySelector('meta[name="supabase-url"]')?.content;
 
-const SUPABASE_ANON_KEY = document.querySelector('meta[name="supabase-anon-key"]')?.content || 
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttZXFqdmhzY3FqaXNvc29zZXp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkwMTI0MzAsImV4cCI6MjA3NDU4ODQzMH0.xxxxx'; // Replace with actual anon key
+const SUPABASE_ANON_KEY = document.querySelector('meta[name="supabase-anon-key"]')?.content;
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+// Remove tokens left by the former localStorage-backed client before the
+// session-scoped client starts. Users sign in again once after this upgrade.
+try {
+  localStorage.removeItem('otitech_access_token');
+  localStorage.removeItem('otitech_refresh_token');
+  for (const key of Object.keys(localStorage)) {
+    if (/^sb-[a-z0-9-]+-auth-token$/i.test(key)) localStorage.removeItem(key);
+  }
+} catch {
+  // Storage may be disabled by the browser; the session client still uses sessionStorage.
+}
+
+const createClient = globalThis.supabase?.createClient;
+export const supabase = SUPABASE_URL && SUPABASE_ANON_KEY && createClient ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
     autoRefreshToken: true,
     persistSession: true,
+    storage: window.sessionStorage,
     detectSessionInUrl: true,
   },
-});
-
-// Storage helpers
-export const uploadAsset = async (file, bucket = 'otitech-assets', path) => {
-  const { data, error } = await supabase.storage
-    .from(bucket)
-    .upload(path, file, {
-      cacheControl: '3600',
-      upsert: false,
-    });
-  return { data, error };
-};
-
-export const deleteAsset = async (bucket, path) => {
-  const { data, error } = await supabase.storage
-    .from(bucket)
-    .remove([path]);
-  return { data, error };
-};
+}) : null;
 
 export const getPublicUrl = (bucket, path) => {
+  if (!supabase) return null;
   const { data } = supabase.storage.from(bucket).getPublicUrl(path);
   return data.publicUrl;
 }
 
 // Auth helpers
 export const signIn = async (email, password) => {
+  if (!supabase) throw new Error('Supabase authentication is not configured on this page.');
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -48,6 +42,7 @@ export const signIn = async (email, password) => {
 };
 
 export const signUp = async (email, password, metadata = {}) => {
+  if (!supabase) throw new Error('Supabase authentication is not configured on this page.');
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -60,16 +55,19 @@ export const signUp = async (email, password, metadata = {}) => {
 };
 
 export const signOut = async () => {
+  if (!supabase) return { error: null };
   const { error } = await supabase.auth.signOut();
   return { error };
 };
 
 export const getCurrentUser = async () => {
+  if (!supabase) return { user: null, error: new Error('Supabase authentication is not configured.') };
   const { data: { user }, error } = await supabase.auth.getUser();
   return { user, error };
 };
 
 export const getSession = async () => {
+  if (!supabase) return { data: { session: null }, error: null };
   const { data: { session }, error } = await supabase.auth.getSession();
   return { session, error };
 }

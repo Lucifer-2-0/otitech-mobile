@@ -279,12 +279,13 @@
 
 .build-cost-reset,
 .build-cost-refresh {
-    padding: 0;
+    min-height: 44px;
+    padding: .45rem .55rem;
     border: 0;
     color: #5a3a91;
     background: transparent;
     font: inherit;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 750;
     cursor: pointer;
 }
@@ -339,7 +340,17 @@
 
 .build-cost-field input[type="range"] {
     width: 100%;
+    min-height: 44px;
+    margin: 0;
+    touch-action: pan-y;
     accent-color: #4b2398;
+}
+
+@media (max-width: 760px) {
+    .build-cost-field select,
+    .build-cost-field input:not([type="range"]) {
+        font-size: 16px;
+    }
 }
 
 .build-cost-form__actions {
@@ -799,31 +810,383 @@
     }
 }
 
+.estimate-print-report {
+    display: none;
+}
+
+.estimate-print-report__masthead,
+.estimate-print-report__brand,
+.estimate-print-report__title-block,
+.estimate-print-report__estimate-heading,
+.estimate-print-report__row,
+.estimate-print-report__land-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.estimate-print-report__masthead {
+    align-items: center;
+    padding: 0 0 17px;
+}
+
+.estimate-print-report__brand {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.estimate-print-report__brand img {
+    display: block;
+    width: 46px;
+    height: 46px;
+}
+
+.estimate-print-report__brand-name,
+.estimate-print-report__brand-tagline,
+.estimate-print-report__contact span,
+.estimate-print-report__date span {
+    display: block;
+}
+
+.estimate-print-report__brand-name {
+    color: #24104f;
+    font: 900 22px/1.1 "Nunito Sans", Inter, sans-serif;
+    letter-spacing: -.055em;
+}
+
+.estimate-print-report__brand-tagline {
+    margin-top: 4px;
+    color: #736b7f;
+    font: 700 8px/1.2 Inter, sans-serif;
+    letter-spacing: .12em;
+}
+
+.estimate-print-report__contact {
+    color: #51495e;
+    font: 9px/1.55 Inter, sans-serif;
+    text-align: right;
+}
+
+.estimate-print-report__contact strong {
+    color: #24104f;
+    font-size: 9px;
+}
+
+.estimate-print-report__accent-rule {
+    height: 4px;
+    margin-bottom: 22px;
+    background: linear-gradient(90deg, #24104f 0%, #4b2398 75%, #d4af37 100%);
+}
+
+.estimate-print-report__title-block {
+    align-items: flex-end;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e1e9;
+}
+
+.estimate-print-report__eyebrow {
+    margin: 0 0 5px;
+    color: #4b2398;
+    font: 800 8px/1.3 Inter, sans-serif;
+    letter-spacing: .13em;
+}
+
+.estimate-print-report__title-block h1 {
+    margin: 0;
+    color: #24104f;
+    font: 800 23px/1.2 "Nunito Sans", Inter, sans-serif;
+    letter-spacing: -.025em;
+}
+
+.estimate-print-report__subtitle {
+    margin: 5px 0 0;
+    color: #6e6877;
+    font: 9px/1.45 Inter, sans-serif;
+}
+
+.estimate-print-report__date {
+    flex: 0 0 auto;
+    color: #24104f;
+    font: 9px/1.45 Inter, sans-serif;
+    text-align: right;
+}
+
+.estimate-print-report__date span {
+    margin-bottom: 3px;
+    color: #736b7f;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.estimate-print-report__section {
+    margin-top: 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.estimate-print-report__section h2,
+.estimate-print-report__notes h2,
+.estimate-print-report__sources h2 {
+    margin: 0 0 9px;
+    color: #24104f;
+    font: 800 12px/1.25 "Nunito Sans", Inter, sans-serif;
+}
+
+.estimate-print-report__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: 0;
+    border-top: 1px solid #e9e5ed;
+}
+
+.estimate-print-report__fact {
+    display: grid;
+    grid-template-columns: minmax(110px, .8fr) minmax(0, 1.2fr);
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e9e5ed;
+    font: 9px/1.4 Inter, sans-serif;
+}
+
+.estimate-print-report__fact dt {
+    color: #726b7b;
+}
+
+.estimate-print-report__fact dd {
+    margin: 0;
+    color: #272231;
+    font-weight: 700;
+    text-align: right;
+}
+
+.estimate-print-report__estimate {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #e3dceb;
+    border-top: 3px solid #4b2398;
+    border-radius: 7px;
+    background: #faf9fc;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.estimate-print-report__estimate-heading {
+    align-items: flex-start;
+}
+
+.estimate-print-report__estimate-heading h2 {
+    margin: 0;
+    color: #24104f;
+    font: 800 14px/1.3 "Nunito Sans", Inter, sans-serif;
+}
+
+.estimate-print-report__badge {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border: 1px solid #d9d0e5;
+    border-radius: 999px;
+    color: #4b2398;
+    font: 800 7px/1.2 Inter, sans-serif;
+    letter-spacing: .08em;
+}
+
+.estimate-print-report__scope {
+    margin: 7px 0 12px;
+    color: #6e6877;
+    font: 9px/1.45 Inter, sans-serif;
+}
+
+.estimate-print-report__range {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 9px;
+}
+
+.estimate-print-report__range-item {
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid #e8e3ed;
+    border-radius: 5px;
+    background: #fff;
+}
+
+.estimate-print-report__range-item span {
+    display: block;
+    margin-bottom: 5px;
+    color: #777080;
+    font: 800 7px/1.2 Inter, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.estimate-print-report__range-item strong {
+    display: block;
+    color: #302840;
+    font: 800 13px/1.25 "Nunito Sans", Inter, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.estimate-print-report__range-main {
+    border-color: #d9cdec;
+    background: #f1ecf7;
+}
+
+.estimate-print-report__range-main strong {
+    color: #3d1c7c;
+    font-size: 17px;
+}
+
+.estimate-print-report__rate,
+.estimate-print-report__land-total {
+    margin: 10px 0 0;
+    color: #655d70;
+    font: 9px/1.4 Inter, sans-serif;
+}
+
+.estimate-print-report__land-total {
+    padding-top: 8px;
+    border-top: 1px solid #e2dce9;
+}
+
+.estimate-print-report__land-total strong {
+    color: #24104f;
+    font-size: 10px;
+}
+
+.estimate-print-report__rows {
+    border-top: 1px solid #e5e1e9;
+}
+
+.estimate-print-report__row {
+    padding: 6px 0;
+    border-bottom: 1px solid #ece9f0;
+    color: #625b6e;
+    font: 9px/1.4 Inter, sans-serif;
+}
+
+.estimate-print-report__row strong {
+    color: #302840;
+    font-weight: 700;
+    text-align: right;
+}
+
+.estimate-print-report__small-note {
+    margin: 9px 0 0;
+    padding-left: 9px;
+    border-left: 2px solid #83a37b;
+    color: #5d6258;
+    font: 8px/1.5 Inter, sans-serif;
+}
+
+.estimate-print-report__source-date {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 13px;
+    padding: 9px 11px;
+    border-radius: 4px;
+    background: #f1f4f1;
+    color: #3a5043;
+    font: 8px/1.45 Inter, sans-serif;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.estimate-print-report__source-date p {
+    margin: 0;
+}
+
+.estimate-print-report__notes,
+.estimate-print-report__sources {
+    margin-top: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.estimate-print-report__notes p,
+.estimate-print-report__sources p {
+    margin: 0 0 6px;
+    color: #5f5968;
+    font: 8px/1.5 Inter, sans-serif;
+}
+
+.estimate-print-report__status {
+    padding: 7px 9px;
+    border-left: 2px solid #d4af37;
+    background: #fbf8ed;
+}
+
+.estimate-print-report__quote-needed {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border: 1px solid #e5d8b3;
+    border-radius: 5px;
+    background: #fbf8ed;
+    color: #574b30;
+    font: 10px/1.5 Inter, sans-serif;
+}
+
+.estimate-print-report__footer {
+    margin-top: 16px;
+    padding-top: 9px;
+    border-top: 1px solid #ddd7e4;
+    color: #5f5968;
+    font: 8px/1.45 Inter, sans-serif;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.estimate-print-report__footer strong {
+    color: #24104f;
+    font: 900 10px/1.2 "Nunito Sans", Inter, sans-serif;
+}
+
+.estimate-print-report__footer p {
+    margin: 4px 0 0;
+}
+
 @media print {
-    .nav,
-    .build-cost-hero,
-    .build-cost-form,
-    .build-cost-market,
-    .build-cost-method,
-    .site-footer,
-    #whatsapp-placeholder,
-    .build-cost-print,
-    .build-cost-button--light {
+    @page {
+        size: A4;
+        margin: 13mm 15mm;
+    }
+
+    html,
+    body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    body.is-estimate-printing > :not(#estimate-print-report) {
         display: none !important;
     }
 
-    .build-cost-section {
+    #estimate-print-report {
+        display: block !important;
+        width: 100%;
+        margin: 0;
         padding: 0;
+        color: #272231;
         background: #fff;
+        font-family: Inter, "Segoe UI", sans-serif;
+        font-size: 9pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
-    .build-cost-grid,
-    .build-cost-results-column {
-        display: block;
-    }
-
-    .build-cost-result {
-        border: 0;
-        box-shadow: none;
+    .estimate-print-report__section,
+    .estimate-print-report__estimate,
+    .estimate-print-report__source-date,
+    .estimate-print-report__notes,
+    .estimate-print-report__sources,
+    .estimate-print-report__footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 }

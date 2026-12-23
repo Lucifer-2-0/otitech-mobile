@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=0.7">
+    <meta name="description" content="Tell OTI-TECH about your building project and request architectural design support from an architect.">
+    <meta name="theme-color" content="#24104f">
+    <script src="../js/theme-init.js"></script>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hire an Architect | OTI-TECH">
+    <meta property="og:description" content="Share your project brief with OTI-TECH and request architectural design support.">
+    <title>Hire an Architect | OTI-TECH</title>
+    <script>document.documentElement.classList.add('js-enabled');</script>
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/coastal-editorial.css">
+    <link rel="stylesheet" href="../css/contact-page.css">
+    <link rel="stylesheet" href="../css/hire-architect.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <meta name="otitech-api-base" content="/api/v1">
+</head>
+
+<body data-page="hire-an-architect">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="navigation-placeholder"></div>
+    <script type="module">
+        import { navigationHTML, initNavigation } from '../components/navigation.js';
+        document.getElementById('navigation-placeholder').innerHTML = navigationHTML('services', '../');
+        initNavigation();
+    </script>
+
+    <main id="main-content" tabindex="-1">
+        <section class="page-hero hire-architect-hero" aria-labelledby="page-title">
+            <div class="wrap page-hero-content">
+                <p class="eyebrow">Architectural Services</p>
+                <h1 id="page-title">A clear brief is where <span>good design begins.</span></h1>
+                <p>Share what you want to build, where the project is, and the design help you need. OTI-TECH will review your brief and follow up about architect availability and next steps.</p>
+                <div class="page-hero-actions">
+                    <a class="btn btn-primary" href="#architect-request">Request an Architect <span aria-hidden="true">&#8594;</span></a>
+                    <a class="btn btn-secondary" href="services.html#building-design">Explore Architectural Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="architect-gallery" aria-labelledby="architect-gallery-title">
+            <div class="wrap">
+                <div class="architect-gallery-heading">
+                    <p class="architect-kicker">From plan to place</p>
+                    <h2 id="architect-gallery-title">See the stages good design connects.</h2>
+                    <p>Architectural services help connect early ideas, clear drawings and the work carried out on site. These photos are illustrative examples, not OTI-TECH project records.</p>
+                </div>
+                <div class="architect-gallery-grid">
+                    <figure class="architect-gallery-card">
+                        <a href="https://unsplash.com/photos/a-person-is-drawing-a-floor-plan-on-a-piece-of-paper-4ZuD2HzSGi0" target="_blank" rel="noopener noreferrer" aria-label="View the source photograph by SOHAM BANERJEE">
+                            <img src="https://images.unsplash.com/photo-1698846296220-e44d9d4b9100?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1400" data-image-fallback="../img/context/architect-sketch.webp" alt="A floor plan being drawn on paper" width="1400" height="1050" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Planning</strong><span>Photo by SOHAM BANERJEE</span></figcaption>
+                    </figure>
+                    <figure class="architect-gallery-card">
+                        <a href="https://unsplash.com/photos/architectural-model-of-a-modern-building-with-landscaping-HvshRZwA6io" target="_blank" rel="noopener noreferrer" aria-label="View the source photograph by Eliézer Fernandes">
+                            <img src="https://images.unsplash.com/photo-1771344163986-5219fb12005b?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1400" data-image-fallback="../img/context/project-support-team.jpg" alt="A scale model of a landscaped modern building" width="1400" height="1050" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Design model</strong><span>Photo by Eliézer Fernandes</span></figcaption>
+                    </figure>
+                    <figure class="architect-gallery-card">
+                        <a href="https://unsplash.com/photos/construction-workers-building-a-large-foundation-O-o68r6Drp8" target="_blank" rel="noopener noreferrer" aria-label="View the source photograph by Oliver Streit">
+                            <img src="https://images.unsplash.com/photo-1776202128321-2576846d556c?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1400" data-image-fallback="../img/context/construction-site.webp" alt="Construction workers preparing a large building foundation" width="1400" height="1050" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Foundation</strong><span>Photo by Oliver Streit</span></figcaption>
+                    </figure>
+                    <figure class="architect-gallery-card">
+                        <a href="https://unsplash.com/photos/construction-site-with-unfinished-buildings-and-cranes-bHplTS0DkZU" target="_blank" rel="noopener noreferrer" aria-label="View the source photograph by Adriane Chaves">
+                            <img src="https://images.unsplash.com/photo-1743619027771-bad0add063a1?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1400" data-image-fallback="../img/context/heritage-renovation.webp" alt="An active construction site with unfinished buildings and cranes" width="1400" height="1050" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Site coordination</strong><span>Photo by Adriane Chaves</span></figcaption>
+                    </figure>
+                    <figure class="architect-gallery-card">
+                        <a href="https://unsplash.com/photos/unfinished-concrete-building-with-red-safety-railings-wzD9d-4oPwU" target="_blank" rel="noopener noreferrer" aria-label="View the source photograph by Tao Yuan">
+                            <img src="https://images.unsplash.com/photo-1767280480076-a478b4ce7715?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1400" data-image-fallback="../img/context/urban-building.webp" alt="An unfinished concrete building with safety railings" width="1400" height="1050" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Construction detail</strong><span>Photo by Tao Yuan</span></figcaption>
+                    </figure>
+                    <figure class="architect-gallery-card">
+                        <a href="https://unsplash.com/photos/modern-suburban-house-with-a-green-lawn-and-trees-8raBQjkbTJA" target="_blank" rel="noopener noreferrer" aria-label="View the source photograph by Ralph Florent">
+                            <img src="https://images.unsplash.com/photo-1781269986378-a2f366df4d0f?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1400" data-image-fallback="../img/context/family-house.webp" alt="A finished modern house with a green lawn and mature trees" width="1400" height="1050" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption><strong>Completed home</strong><span>Photo by Ralph Florent</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="architect-intake" id="architect-request" aria-labelledby="architect-request-title">
+            <div class="wrap architect-intake-grid">
+                <div class="architect-intake-copy">
+                    <p class="architect-kicker">Start with your project</p>
+                    <h2 id="architect-request-title">Tell us what you have in mind.</h2>
+                    <p class="architect-intake-lead">A few practical details help us understand the scope and discuss the right design support with you.</p>
+
+                    <div class="architect-prep-card">
+                        <h3>Helpful details to include</h3>
+                        <ul>
+                            <li>Project location and plot dimensions, if known</li>
+                            <li>What the building needs to do</li>
+                            <li>Number of floors or rooms you have in mind</li>
+                            <li>Any references, constraints or questions</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="architect-form-panel">
+                    <form class="contact-form architect-request-form" id="architect-request-form" action="mailto:info@otitech.com" method="post" enctype="text/plain" novalidate>
+                        <input type="hidden" name="service" value="building_design">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="architect-name">Your name <span aria-hidden="true">*</span></label>
+                                <input id="architect-name" name="name" type="text" autocomplete="name" maxlength="255" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="architect-phone">Phone number <span aria-hidden="true">*</span></label>
+                                <input id="architect-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="50" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="architect-email">Email address</label>
+                                <input id="architect-email" name="email" type="email" autocomplete="email" maxlength="255">
+                            </div>
+                            <div class="form-group">
+                                <label for="architect-location">Project location <span aria-hidden="true">*</span></label>
+                                <input id="architect-location" name="location" type="text" placeholder="City and state" maxlength="180" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="architect-project-type">What are you planning? <span aria-hidden="true">*</span></label>
+                                <select id="architect-project-type" name="project_type" required>
+                                    <option value="">Choose a project type</option>
+                                    <option>New home</option>
+                                    <option>Apartment or multi-unit building</option>
+                                    <option>Commercial or mixed-use building</option>
+                                    <option>Renovation or extension</option>
+                                    <option>Other project</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="architect-site-stage">Where are you in the process? <span aria-hidden="true">*</span></label>
+                                <select id="architect-site-stage" name="site_stage" required>
+                                    <option value="">Choose a project stage</option>
+                                    <option>I own the site</option>
+                                    <option>I am acquiring a site</option>
+                                    <option>I have an existing building</option>
+                                    <option>I am still planning</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="architect-service-type">Design support needed <span aria-hidden="true">*</span></label>
+                                <select id="architect-service-type" name="design_support" required>
+                                    <option value="">Choose a service</option>
+                                    <option>Complete architectural design</option>
+                                    <option>Concept design and floor plans</option>
+                                    <option>Architectural drawings</option>
+                                    <option>3D design and visualisation</option>
+                                    <option>Renovation design</option>
+                                    <option>Planning and approvals guidance</option>
+                                    <option>I would like advice first</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="architect-timeline">When would you like to begin?</label>
+                                <select id="architect-timeline" name="timeline">
+                                    <option value="">Select a timeframe</option>
+                                    <option>As soon as practical</option>
+                                    <option>Within 1 to 3 months</option>
+                                    <option>Within 3 to 6 months</option>
+                                    <option>I am exploring options</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="architect-brief">Project brief <span aria-hidden="true">*</span></label>
+                            <textarea id="architect-brief" name="brief" rows="5" maxlength="2500" placeholder="Describe the building, spaces, or design questions you have in mind." required></textarea>
+                        </div>
+
+                        <button class="contact-submit" type="submit">Send architect request <span aria-hidden="true">&#8594;</span></button>
+                        <p class="architect-form-note">We will use these details to follow up about your architectural design request. Sending a request does not confirm a booking or fee.</p>
+                        <p class="architect-form-status" id="architect-form-status" role="status" aria-live="polite"></p>
+                        <a class="architect-whatsapp-fallback" data-whatsapp-fallback href="https://wa.me/2349017017156" target="_blank" rel="noopener noreferrer" hidden>Send your project brief on WhatsApp</a>
+                        <noscript>
+                            <p class="architect-form-note">JavaScript is needed to submit this form. Please call <a href="tel:+2349017017156">+234 901 701 7156</a> or email <a href="mailto:info@otitech.com">info@otitech.com</a>.</p>
+                        </noscript>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script type="module">
+        import { footerHTML } from '../components/footer.js';
+        document.getElementById('footer-placeholder').innerHTML = footerHTML();
+    </script>
+    <div id="whatsapp-placeholder"></div>
+    <script type="module">
+        import { whatsAppButtonHTML } from '../components/whatsapp-button.js';
+        document.getElementById('whatsapp-placeholder').innerHTML = whatsAppButtonHTML('Hello OTI-TECH, I would like to discuss an architectural design project.');
+    </script>
+    <script type="module" src="../js/hire-architect.js"></script>
+</body>
+</html>

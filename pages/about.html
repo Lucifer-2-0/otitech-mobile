@@ -3,9 +3,10 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=0.7">
     <meta name="description" content="Learn about OTI-TECH's history, mission, values and the team behind our building design, construction and real estate services.">
     <meta name="theme-color" content="#24104f">
+    <script src="../js/theme-init.js"></script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="About OTI-TECH | Design, Construction & Real Estate">
     <meta property="og:description" content="Discover OTI-TECH's story, mission and the practical approach that guides our work in building design, construction and real estate.">
@@ -13,7 +14,8 @@
     <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/coastal-editorial.css">
-    <meta name="otitech-api-base" content="https://otitech-api-prod.fly.dev/api/v1">
+    <link rel="stylesheet" href="../css/theme.css">
+    <meta name="otitech-api-base" content="/api/v1">
     <script type="module">
         import { navigationHTML, initNavigation } from '../components/navigation.js';
         import { footerHTML } from '../components/footer.js';
@@ -30,15 +32,13 @@
                 <div class="wrap navin">
                     <a class="logo" href="../index.html" aria-label="OTI-TECH Home"><span class="logo-text">OTI-TECH</span></a>
                     <nav id="main-nav" aria-label="Main navigation">
-                        <a href="../index.html">Home</a>
-                        <a href="pages/services.html">Services</a>
-                        <a href="build-cost.html">Build Cost</a>
-                        <a href="pages/properties.html">Properties</a>
-                        <a href="pages/projects.html">Projects</a>
-                        <a href="pages/about.html">About</a>
-                        <a href="pages/contact.html">Contact</a>
-                        <a href="../index.html#contact" class="nav-cta">Get a Quote</a>
-                    </nav>
+            <a href="../pages/services.html">Services</a>
+            <a href="../pages/build-cost.html">Build Cost</a>
+            <a href="../pages/properties.html">Properties</a>
+            <a href="../pages/projects.html">Projects</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/contact.html">Contact</a>
+        </nav>
                 </div>
             </header>
         </noscript>
@@ -55,10 +55,6 @@
                 <p class="eyebrow">About OTI-TECH</p>
                 <h1 id="page-title">Practical thinking for <span>spaces that matter.</span></h1>
                 <p>OTI-TECH brings building design, construction and real-estate support together so clients can make their next property decision with clarity.</p>
-                <div class="page-hero-actions">
-                    <a class="btn btn-primary" href="#story-title">Our Story <span class="btn-arrow" aria-hidden="true">→</span></a>
-                    <a class="btn btn-whatsapp" href="https://wa.me/2349017017156?text=Hello%20OTI-TECH%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span class="btn-arrow" aria-hidden="true">→</span></a>
-                </div>
             </div>
         </section>
 
@@ -72,7 +68,7 @@
                     <p class="about-lead">OTI-TECH was founded on a simple observation: property decisions are too often fragmented. Designers don't talk to builders. Agents don't understand construction. Clients get caught in the middle.</p>
                     <p>We set out to change that. By integrating architectural design, construction execution and real estate advisory under one roof, we help clients move from idea to finished property with fewer handoffs, clearer accountability and better outcomes.</p>
                     <p>Our approach is practical, not theoretical. Every design considers buildability and cost. Every construction project is managed to a programme and budget. Every property recommendation is grounded in market reality and due diligence.</p>
-                    <a class="text-link" href="../index.html#contact">Talk to OTI-TECH <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="contact.html">Contact OTI-TECH <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -99,48 +95,7 @@
             </div>
         </section>
 
-        <section class="values-section" aria-labelledby="values-title">
-            <div class="wrap">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">What guides us</p>
-                        <h2 id="values-title">The principles behind every project.</h2>
-                    </div>
-                </div>
-                <div class="values-grid">
-                    <article class="value-card">
-                        <span>01</span>
-                        <h3>Practical Thinking</h3>
-                        <p>We focus on solutions that work in the real world, not just on paper. Every recommendation considers buildability, cost, maintenance and long-term performance.</p>
-                    </article>
-                    <article class="value-card">
-                        <span>02</span>
-                        <h3>Clear Communication</h3>
-                        <p>We make the next step easier to understand, prepare for and act on. No jargon, no surprises—just honest guidance at every stage.</p>
-                    </article>
-                    <article class="value-card">
-                        <span>03</span>
-                        <h3>Quality Attention</h3>
-                        <p>We care about the details that influence the usefulness and longevity of a project. From material selection to finishing touches, quality is non-negotiable.</p>
-                    </article>
-                    <article class="value-card">
-                        <span>04</span>
-                        <h3>Long-Term Value</h3>
-                        <p>We look beyond completion to help create spaces and decisions that remain useful, adaptable and valuable for years to come.</p>
-                    </article>
-                    <article class="value-card">
-                        <span>05</span>
-                        <h3>Integrated Delivery</h3>
-                        <p>Design, construction and real estate under one roof means fewer gaps, faster decisions and single-point accountability.</p>
-                    </article>
-                    <article class="value-card">
-                        <span>06</span>
-                        <h3>Client Partnership</h3>
-                        <p>We work with you, not just for you. Your goals, constraints and vision shape every recommendation we make.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
+        
 
         <section class="team-section" aria-labelledby="team-title">
             <div class="wrap">
@@ -228,14 +183,7 @@
             </div>
         </section>
 
-        <section class="page-cta-section">
-            <div class="wrap page-cta">
-                <p class="eyebrow">Let's talk</p>
-                <h2>Have a space, site or property question?</h2>
-                <p>Tell us what you are considering and we will help you find the most useful starting point.</p>
-                <a class="btn page-cta-button" href="../index.html#contact">Start a conversation <span aria-hidden="true">→</span></a>
-            </div>
-        </section>
+        
     </main>
 
     <div id="footer-placeholder"></div>
@@ -249,8 +197,6 @@
         import { whatsAppButtonHTML } from '../components/whatsapp-button.js';
         document.getElementById('whatsapp-placeholder').innerHTML = whatsAppButtonHTML('Hello OTI-TECH, I would like to discuss a project.');
     </script>
-
-    <script type="module" src="../js/main.js"></script>
 </body>
 
 </html>

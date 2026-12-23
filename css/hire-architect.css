@@ -1,0 +1,289 @@
+.hire-architect-hero {
+    background: var(--d) url("../img/context/architect-sketch.webp") center 46% / cover no-repeat;
+}
+
+.hire-architect-hero::before {
+    background: linear-gradient(90deg, rgba(36, 16, 79, .86), rgba(36, 16, 79, .56) 62%, rgba(36, 16, 79, .25));
+}
+
+.architect-intake {
+    padding: clamp(56px, 7vw, 94px) 0;
+    background: #f8f6fb;
+}
+
+.architect-intake-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    align-items: start;
+    gap: clamp(34px, 6vw, 82px);
+}
+
+.architect-intake-copy {
+    padding-top: 12px;
+}
+
+.architect-kicker {
+    margin: 0 0 14px;
+    color: var(--p);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.architect-intake-copy h2 {
+    margin: 0;
+    color: var(--d);
+    font-family: "Nunito Sans", Inter, sans-serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
+
+.architect-intake-lead {
+    max-width: 46ch;
+    margin: 18px 0 28px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.architect-gallery {
+    padding: clamp(50px, 6vw, 76px) 0;
+    background: #fff;
+}
+
+.architect-gallery-heading {
+    max-width: 720px;
+    margin-bottom: 28px;
+}
+
+.architect-gallery-heading h2 {
+    margin: 0;
+    color: var(--d);
+    font-family: "Nunito Sans", Inter, sans-serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.04em;
+}
+
+.architect-gallery-heading > p:last-child {
+    max-width: 64ch;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.architect-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.architect-gallery-card {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.architect-gallery-card > a {
+    display: block;
+    overflow: hidden;
+    background: #eeeaf4;
+}
+
+.architect-gallery-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.architect-gallery-card > a:hover img,
+.architect-gallery-card > a:focus-visible img {
+    transform: scale(1.035);
+}
+
+.architect-gallery-card figcaption {
+    display: grid;
+    gap: 3px;
+    padding: 12px 14px 14px;
+}
+
+.architect-gallery-card figcaption strong {
+    color: var(--d);
+    font-size: 13px;
+}
+
+.architect-gallery-card figcaption span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.architect-prep-card {
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+}
+
+.architect-prep-card h3 {
+    margin: 0 0 12px;
+    color: var(--d);
+    font-size: 16px;
+}
+
+.architect-prep-card ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.architect-prep-card li {
+    position: relative;
+    padding-left: 23px;
+    color: #5f5969;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.architect-prep-card li::before {
+    position: absolute;
+    top: .2em;
+    left: 0;
+    color: var(--p);
+    content: "✓";
+    font-weight: 800;
+}
+
+.architect-form-panel {
+    padding: clamp(22px, 3.2vw, 38px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: var(--shadow-lift);
+}
+
+.architect-request-form {
+    gap: 16px;
+}
+
+.architect-request-form .form-row {
+    gap: 14px;
+}
+
+.architect-request-form .form-group {
+    min-width: 0;
+    gap: 7px;
+}
+
+.architect-request-form .form-group label {
+    color: #514b5a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    text-transform: none;
+}
+
+.architect-request-form input,
+.architect-request-form select,
+.architect-request-form textarea {
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 13px;
+    border: 1px solid #ded9e5;
+    border-radius: 10px;
+    color: var(--ink);
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+.architect-request-form textarea {
+    min-height: 138px;
+    resize: vertical;
+}
+
+.architect-request-form input:focus,
+.architect-request-form select:focus,
+.architect-request-form textarea:focus {
+    border-color: var(--p);
+    outline: 3px solid rgba(75, 35, 152, .12);
+    outline-offset: 1px;
+}
+
+.architect-request-form .contact-submit {
+    width: 100%;
+    margin-top: 2px;
+}
+
+.architect-request-form .contact-submit:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.architect-form-note,
+.architect-form-status {
+    margin: 0;
+    color: #716b7c;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.architect-form-status {
+    color: var(--d);
+    font-weight: 700;
+}
+
+.architect-whatsapp-fallback {
+    display: inline-flex;
+    align-self: flex-start;
+    color: #1f7047;
+    font-size: 13px;
+    font-weight: 800;
+    text-underline-offset: 3px;
+}
+
+.architect-whatsapp-fallback[hidden] {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .architect-intake-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .architect-intake-copy {
+        max-width: 680px;
+    }
+
+    .architect-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .architect-request-form .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .architect-form-panel {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .architect-prep-card {
+        padding: 20px 18px;
+    }
+}

@@ -1,3 +1,5 @@
+import { installEstimatePrint } from './estimate-print.js';
+
 const RATE_SOURCE = 'https://rates.buildocrat.store/data/rate-data.json';
 const RATE_CACHE_KEY = 'otitech-build-cost-ratebook-v1';
 const BASE_PLAN_AREA = 140;
@@ -663,7 +665,7 @@ form.addEventListener('submit', (event) => {
 });
 
 document.getElementById('refresh-rates').addEventListener('click', loadRates);
-document.getElementById('print-estimate').addEventListener('click', () => window.print());
+installEstimatePrint('print-estimate', 'build-cost');
 
 updateProjectFields();
 loadRates();

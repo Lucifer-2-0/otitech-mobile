@@ -60,6 +60,12 @@ form?.addEventListener('submit', async (event) => {
             status.textContent = localError.message.includes('Failed to fetch') || supabaseError.message.includes('Failed to fetch')
                 ? 'Could not reach the sign-in service. Check your connection.'
                 : localError.message;
+            if (localError.data?.error?.code === 'EMAIL_NOT_VERIFIED') {
+                const verifyLink = document.createElement('a');
+                verifyLink.href = '../seller/verify-email.html';
+                verifyLink.textContent = ' Request a verification email';
+                status.append(verifyLink);
+            }
         }
         form.querySelector('#password').value = '';
         form.querySelector('#password').focus();

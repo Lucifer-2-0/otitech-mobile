@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=0.7">
+    <meta name="description" content="Estimate a Nigerian building or site inspection using published service benchmarks, project type, floor area and current regional construction indices.">
+    <meta name="theme-color" content="#24104f">
+    <script src="../js/theme-init.js"></script>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Site Inspection Estimator | OTI-TECH">
+    <meta property="og:description" content="Explore an indicative site inspection budget by project type, size, scope and location.">
+    <title>Site Inspection Estimator | OTI-TECH</title>
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/coastal-editorial.css">
+    <link rel="stylesheet" href="../css/build-cost.css">
+    <link rel="stylesheet" href="../css/site-inspection.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <meta name="otitech-api-base" content="/api/v1">
+    <script type="module">
+        document.documentElement.classList.add('js-enabled');
+    </script>
+</head>
+
+<body data-page="site-inspection">
+    <article id="estimate-print-report" class="estimate-print-report" aria-hidden="true"></article>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="navigation-placeholder">
+        <noscript>
+            <header class="nav">
+                <div class="wrap navin">
+                    <a class="logo" href="../index.html" aria-label="OTI-TECH Home"><span class="logo-text">OTI-TECH</span></a>
+                    <nav id="main-nav" aria-label="Main navigation">
+            <a href="../pages/services.html">Services</a>
+            <a href="../pages/build-cost.html">Build Cost</a>
+            <a href="../pages/properties.html">Properties</a>
+            <a href="../pages/projects.html">Projects</a>
+            <a href="../pages/about.html">About</a>
+            <a href="../pages/contact.html">Contact</a>
+        </nav>
+                </div>
+            </header>
+        </noscript>
+    </div>
+    <script type="module">
+        import { navigationHTML, initNavigation } from '../components/navigation.js';
+        document.getElementById('navigation-placeholder').innerHTML = navigationHTML('site-inspection', '../');
+        initNavigation();
+    </script>
+
+    <main id="main-content" tabindex="-1">
+        <section class="build-cost-hero inspection-hero" aria-labelledby="page-title">
+            <div class="wrap build-cost-hero__inner">
+                <div class="build-cost-hero__copy">
+                    <p class="build-cost-eyebrow"><span></span> OTI-TECH SITE INSPECTION ESTIMATOR</p>
+                    <h1 id="page-title">Know what a closer look may <em>cost.</em></h1>
+                    <p>Choose the inspection scope, building type and location to see a planning range based on published Nigerian service prices and regional cost factors.</p>
+                    <a class="build-cost-hero__link" href="#inspection-form">Estimate an inspection <span aria-hidden="true">&darr;</span></a>
+                </div>
+                <div class="build-cost-hero__note" aria-label="Estimate scope">
+                    <span class="build-cost-hero__note-label">A market reference</span>
+                    <strong>Scope matters.<br>So does location.</strong>
+                    <p>See the public starting prices and the date of the regional index used for your estimate.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="build-cost-section" aria-labelledby="inspection-title">
+            <div class="wrap">
+                <div class="build-cost-section__intro">
+                    <div>
+                        <p class="build-cost-eyebrow"><span></span> YOUR PROJECT</p>
+                        <h2 id="inspection-title">Set the inspection scope.</h2>
+                    </div>
+                    <p>Use a measured floor area if you have one. The suggested area is only a starting point for the selected project type.</p>
+                </div>
+
+                <div class="build-cost-grid inspection-grid">
+                    <form id="inspection-form" class="build-cost-form" aria-describedby="inspection-help">
+                        <div class="build-cost-form__heading">
+                            <span class="build-cost-step">01</span>
+                            <div>
+                                <h3>Project details</h3>
+                                <p id="inspection-help">The displayed amount is a planning range, not a confirmed OTI-TECH quote.</p>
+                            </div>
+                        </div>
+
+                        <div class="build-cost-fields">
+                            <div class="build-cost-field build-cost-field--wide">
+                                <label for="inspection-scope">What needs to be inspected?</label>
+                                <select id="inspection-scope" name="inspection_scope" required>
+                                    <option value="condition">Existing home condition inspection</option>
+                                    <option value="move-in">Move-in readiness inspection</option>
+                                    <option value="snag">Snag / handover inspection</option>
+                                    <option value="no-utility">Inspection where utilities are unavailable</option>
+                                    <option value="foundation">Foundation / pre-pour stage visit</option>
+                                    <option value="pre-cover">Pre-cover / pre-plaster stage visit</option>
+                                    <option value="site-visit">Single construction site visit</option>
+                                    <option value="core-control">Ongoing construction control — Core, monthly</option>
+                                    <option value="premium-control">Ongoing construction control — Premium, monthly</option>
+                                </select>
+                            </div>
+
+                            <div class="build-cost-field build-cost-field--wide">
+                                <label for="project-type">Building or project type</label>
+                                <select id="project-type" name="project_type" required>
+                                    <option value="bungalow">Bungalow / single-level home</option>
+                                    <option value="duplex">Duplex / townhouse</option>
+                                    <option value="apartments">Block of flats / apartments</option>
+                                    <option value="highrise">High-rise residential</option>
+                                    <option value="commercial">Commercial building</option>
+                                    <option value="industrial">Industrial / institutional project</option>
+                                </select>
+                            </div>
+
+                            <div class="build-cost-field">
+                                <div class="build-cost-label-row">
+                                    <label for="floor-area">Approximate total floor area</label>
+                                    <button type="button" class="build-cost-reset" id="reset-inspection-area">Use suggested size</button>
+                                </div>
+                                <div class="build-cost-input-with-unit">
+                                    <input id="floor-area" name="floor_area" type="number" min="40" max="100000" step="1" value="140" required inputmode="decimal">
+                                    <span>m&sup2;</span>
+                                </div>
+                                <p class="build-cost-field__hint" id="inspection-area-hint">Total floor area across every level.</p>
+                            </div>
+
+                            <div class="build-cost-field">
+                                <label for="floor-count">Number of floors</label>
+                                <input id="floor-count" name="floors" type="number" min="1" max="60" step="1" value="1" required inputmode="numeric">
+                            </div>
+
+                            <div class="build-cost-field build-cost-field--wide">
+                                <label for="inspection-location">Site location / nearest market</label>
+                                <select id="inspection-location" name="location" required>
+                                    <option value="">Loading regional markets...</option>
+                                </select>
+                                <p class="build-cost-field__hint">Location adjustments use the published labour and plant indices for the selected market.</p>
+                            </div>
+
+                            <div class="build-cost-field build-cost-field--wide" id="project-value-field" hidden>
+                                <label for="project-value">Estimated construction contract value</label>
+                                <div class="build-cost-input-with-unit build-cost-input-with-unit--prefix">
+                                    <span>&#8358;</span>
+                                    <input id="project-value" name="project_value" type="number" min="1" max="1000000000000" step="100000" placeholder="Enter an approximate project value" inputmode="numeric">
+                                </div>
+                                <p class="build-cost-field__hint">The public Core and Premium benchmarks use a percentage of project value or a monthly minimum.</p>
+                            </div>
+                        </div>
+
+                        <div class="build-cost-form__actions">
+                            <button class="build-cost-button" type="submit">Calculate inspection range <span aria-hidden="true">&#8599;</span></button>
+                            <p>Your details stay in this browser until you choose to contact OTI-TECH.</p>
+                        </div>
+                    </form>
+
+                    <div class="build-cost-results-column">
+                        <section id="inspection-result" class="build-cost-result" aria-labelledby="result-title" aria-live="polite">
+                            <div class="build-cost-result__empty" id="result-empty">
+                                <span class="build-cost-step">02</span>
+                                <h3>Your inspection range will appear here.</h3>
+                                <p>Choose a scope, building type and location, then calculate to see the planning range.</p>
+                            </div>
+                            <div id="result-content" hidden>
+                                <div class="build-cost-result__header">
+                                    <div>
+                                        <p class="build-cost-eyebrow"><span></span> INDICATIVE INSPECTION RANGE</p>
+                                        <h3 id="result-title">Estimated inspection budget</h3>
+                                    </div>
+                                    <button class="build-cost-print" id="print-inspection" type="button" aria-label="Print or save inspection estimate">Print</button>
+                                </div>
+                                <p class="build-cost-result__scope" id="result-scope"></p>
+                                <div class="build-cost-result__range">
+                                    <div><span>Low</span><strong id="inspection-low">&#8358;</strong></div>
+                                    <div class="build-cost-result__range-main"><span>Planning estimate</span><strong id="inspection-mid">&#8358;</strong></div>
+                                    <div><span>High</span><strong id="inspection-high">&#8358;</strong></div>
+                                </div>
+                                <div class="build-cost-result__breakdown" id="inspection-breakdown"></div>
+                                <p class="build-cost-result__date" id="inspection-source-date"></p>
+                                <a class="build-cost-button build-cost-button--light" id="inspection-enquiry" href="https://wa.me/2349017017156" target="_blank" rel="noopener noreferrer">Ask OTI-TECH to confirm <span aria-hidden="true">&#8599;</span></a>
+                            </div>
+                            <p class="build-cost-status" id="inspection-status" role="status" aria-live="polite"></p>
+                        </section>
+
+                        <section class="build-cost-market inspection-market" aria-labelledby="reference-title">
+                            <div class="build-cost-market__heading">
+                                <div>
+                                    <p class="build-cost-eyebrow"><span></span> PUBLISHED BENCHMARKS</p>
+                                    <h3 id="reference-title">Starting prices in Nigeria</h3>
+                                </div>
+                                <button type="button" id="refresh-inspection-rates" class="build-cost-refresh" aria-label="Refresh regional cost indices">Refresh</button>
+                            </div>
+                            <p class="build-cost-market__meta" id="market-meta">Loading the latest regional cost indices...</p>
+                            <ul class="inspection-price-list">
+                                <li><span>Standard home condition inspection</span><strong>&#8358;500,000</strong></li>
+                                <li><span>Move-in readiness</span><strong>&#8358;350,000</strong></li>
+                                <li><span>Snag / handover</span><strong>&#8358;700,000</strong></li>
+                                <li><span>No-utility inspection</span><strong>&#8358;400,000</strong></li>
+                                <li><span>Foundation / pre-pour visit</span><strong>&#8358;350,000</strong></li>
+                                <li><span>Pre-cover stage visit</span><strong>&#8358;400,000</strong></li>
+                                <li><span>Single construction visit</span><strong>&#8358;250,000</strong></li>
+                                <li><span>Ongoing Core control</span><strong>1% or &#8358;500,000/mo</strong></li>
+                                <li><span>Ongoing Premium control</span><strong>2% or &#8358;750,000/mo</strong></li>
+                            </ul>
+                            <p class="inspection-source">Benchmarks: <a href="https://www.homeinspectors.ng/services" target="_blank" rel="noopener noreferrer">Home Inspection Nigeria Ltd. published service prices</a>, checked 29 October 2026. These are third-party “from” prices, not OTI-TECH's approved fee schedule.</p>
+                            <p class="inspection-source">Regional factors refresh from the <a href="https://rates.buildocrat.store/data/" target="_blank" rel="noopener noreferrer">Buildocrat Nigeria Construction Rate Book</a>, reused under CC BY 4.0. It does not publish inspection fees; no public inspection-price API was found.</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="build-cost-method inspection-method" aria-labelledby="method-title">
+            <div class="wrap build-cost-method__inner">
+                <div>
+                    <p class="build-cost-eyebrow"><span></span> HOW TO READ THIS</p>
+                    <h2 id="method-title">A useful allowance.<br><em>Not a final quote.</em></h2>
+                </div>
+                <div class="build-cost-method__copy">
+                    <p>One-off estimates start from publicly listed Nigerian inspection prices. OTI-TECH applies a planning allowance for building type (1.00–1.55), floor area (the square root of area relative to 140 m²), and 5% per additional floor. The regional adjustment uses 75% of the selected market's labour index and 25% of its plant index. The displayed range runs from 85% to 120% of that result.</p>
+                    <p>For ongoing construction control, the published basis is 1% or 2% of the entered project value, subject to a monthly minimum. That project value captures the building type and size.</p>
+                    <p>Private inspection prices are not published through an official API. The starting fees stay tied to the provider's public price list, while the regional index refreshes on page load when its API is available. The last source date is shown above.</p>
+                    <p>Commercial and industrial condition inspections may need a custom scope. Travel, access, testing, drawings, specialist equipment, and report depth can change the final amount. This estimate is not a government permit or inspection fee.</p>
+                    <a href="services.html#project-support">Talk to OTI-TECH about your project <span aria-hidden="true">&#8599;</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script type="module">
+        import { footerHTML } from '../components/footer.js';
+        document.getElementById('footer-placeholder').innerHTML = footerHTML();
+    </script>
+    <div id="whatsapp-placeholder"></div>
+    <script type="module">
+        import { whatsAppButtonHTML } from '../components/whatsapp-button.js';
+        document.getElementById('whatsapp-placeholder').innerHTML = whatsAppButtonHTML('Hello OTI-TECH, I would like to discuss a site inspection.');
+    </script>
+    <script type="module" src="../js/site-inspection.js"></script>
+</body>
+
+</html>

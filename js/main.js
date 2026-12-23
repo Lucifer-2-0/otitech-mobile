@@ -2,7 +2,7 @@ import { preparePropertyEnquiry, handleContactFormSubmit, handlePropertySearchSu
 import { initHeroCarousel } from '../components/hero-carousel.js';
 
 (() => {
-    initContact();
+    if (document.querySelector('#contactForm')) initContact();
     initHeroCarousel();
 
     const contactSection = document.querySelector('#contact');

@@ -153,8 +153,11 @@ export const localBusinessJsonLd = (config = {}) => {
   return { ...defaults, ...config };
 };
 
-export const renderJsonLd = (data) => {
-  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+export const injectJsonLd = (data) => {
+  const script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+  document.head.append(script);
 };
 
 export default {
@@ -164,5 +167,5 @@ export default {
   realEstateListingJsonLd,
   projectJsonLd,
   localBusinessJsonLd,
-  renderJsonLd,
+  injectJsonLd,
 };

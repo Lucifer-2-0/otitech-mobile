@@ -1842,7 +1842,7 @@ html {
 
 .hero-carousel__pagination button {
     display: grid;
-    min-width: 30px;
+    min-width: 44px;
     min-height: 44px;
     padding: 0;
     place-items: center;
@@ -1867,13 +1867,19 @@ html {
 
 @media (max-width: 1024px) {
     .nav {
-        padding-top: 10px;
+        padding-top: 8px;
     }
 
     .navin {
-        min-height: 64px;
-        padding-inline: 15px;
+        min-height: 62px;
+        padding-inline: 14px;
         gap: 12px;
+        border-color: rgba(229, 225, 233, .92);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .97);
+        box-shadow: 0 8px 24px rgba(36, 16, 79, .10);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
     }
 
     .logo-text {
@@ -1895,13 +1901,15 @@ html {
         flex-direction: column;
         align-items: stretch;
         gap: 3px;
-        padding: 10px;
-        border: 1px solid rgba(255, 255, 255, .78);
-        border-radius: 24px;
-        background: rgba(250, 251, 252, .97);
-        box-shadow: 0 18px 44px rgba(36, 16, 79, .20);
-        -webkit-backdrop-filter: blur(24px) saturate(150%);
-        backdrop-filter: blur(24px) saturate(150%);
+        max-height: min(70vh, 540px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 14px 32px rgba(36, 16, 79, .14);
+        scrollbar-width: thin;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -1918,11 +1926,12 @@ html {
 
     .js-enabled #main-nav a {
         width: 100%;
-        min-height: 46px;
+        min-height: 43px;
         justify-content: flex-start;
-        padding: 12px 14px;
-        border-radius: 15px;
+        padding: 10px 13px;
+        border-radius: 12px;
         font-size: 14px;
+        white-space: nowrap;
     }
 
     .js-enabled #main-nav .nav-cta {
@@ -1970,9 +1979,10 @@ html {
 
     .navin {
         width: calc(100% - 24px);
-        min-height: 60px;
-        padding: 6px 12px;
+        min-height: 58px;
+        padding: 5px 10px;
         gap: 8px;
+        border-radius: 16px;
     }
 
     .logo-text {
@@ -1980,15 +1990,15 @@ html {
     }
 
     .nav-toggle {
-        width: 42px;
-        height: 42px;
-        flex-basis: 42px;
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
     }
 
     .js-enabled #main-nav {
         top: calc(100% + 9px);
-        padding: 9px;
-        border-radius: 21px;
+        padding: 8px;
+        border-radius: 16px;
     }
 
     .home-hero {
@@ -2015,8 +2025,8 @@ html {
 
     .hero-carousel__arrow {
         top: 43%;
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
     }
 
     .hero-carousel__arrow--previous {
@@ -2052,5 +2062,25 @@ html {
     .services-grid,
     .realestate-services-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1180px) {
+    .navin {
+        gap: 10px;
+        padding-inline: 14px;
+    }
+
+    .logo-text {
+        font-size: 20px;
+    }
+
+    #main-nav {
+        gap: 0;
+        font-size: 11.5px;
+    }
+
+    #main-nav a {
+        padding-inline: 6px;
     }
 }

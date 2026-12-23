@@ -13,12 +13,13 @@ import { supabase } from './supabase.js';
 
 const ACCESS_TOKEN_KEY = 'otitech_access_token';
 const REFRESH_TOKEN_KEY = 'otitech_refresh_token';
+let refreshingLocalSession;
 
 const getLocalAccessToken = () => typeof sessionStorage !== 'undefined'
     ? sessionStorage.getItem(ACCESS_TOKEN_KEY)
     : null;
 
-const refreshLocalSession = async () => {
+const performLocalSessionRefresh = async () => {
     if (typeof sessionStorage === 'undefined') return false;
     const refreshToken = sessionStorage.getItem(REFRESH_TOKEN_KEY);
     if (!refreshToken) return false;
@@ -38,6 +39,15 @@ const refreshLocalSession = async () => {
     }
 };
 
+const refreshLocalSession = () => {
+    if (!refreshingLocalSession) {
+        refreshingLocalSession = performLocalSessionRefresh().finally(() => {
+            refreshingLocalSession = null;
+        });
+    }
+    return refreshingLocalSession;
+};
+
 class ApiError extends Error {
     constructor(message, status, data) {
         super(message);
@@ -47,6 +57,7 @@ class ApiError extends Error {
 }
 
 async function getSupabaseAccessToken() {
+    if (!supabase) return null;
     const { data: { session } } = await supabase.auth.getSession();
     return session?.access_token;
 }
@@ -55,8 +66,11 @@ async function request(endpoint, options = {}, retried = false) {
     const headers = new Headers(options.headers || {});
     const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
     let body = options.body;
+    const isBinaryBody = (typeof Blob !== 'undefined' && body instanceof Blob)
+        || body instanceof ArrayBuffer
+        || ArrayBuffer.isView(body);
 
-    if (body && typeof body === 'object' && !isFormData) {
+    if (body && typeof body === 'object' && !isFormData && !isBinaryBody) {
         body = JSON.stringify(body);
         if (!headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
     }
@@ -67,11 +81,11 @@ async function request(endpoint, options = {}, retried = false) {
 
     const response = await fetch(`${API_BASE}${endpoint}`, { ...options, headers, body });
 
-    if (response.status === 401 && getLocalAccessToken() && !retried && !['/auth/login', '/auth/register-seller', '/auth/refresh'].includes(endpoint)) {
+    if (response.status === 401 && getLocalAccessToken() && !retried && !['/auth/login', '/auth/register-seller', '/auth/verify-email', '/auth/resend-verification', '/auth/refresh'].includes(endpoint)) {
         if (await refreshLocalSession()) return request(endpoint, options, true);
     }
 
-    if (response.status === 401 && !['/auth/login', '/auth/register', '/auth/register-seller', '/auth/refresh'].includes(endpoint)) {
+    if (response.status === 401 && !['/auth/login', '/auth/register', '/auth/register-seller', '/auth/verify-email', '/auth/resend-verification', '/auth/refresh', '/auth/logout'].includes(endpoint)) {
         // Session expired or invalid
         window.dispatchEvent(new CustomEvent('otitech:session-expired'));
         throw new ApiError('Your session has expired. Please sign in again.', 401);
@@ -171,6 +185,12 @@ export const authApi = {
 
     registerSeller: (data) => api.post('/auth/register-seller', data),
 
+    verifyEmail: (token) => api.post('/auth/verify-email', { token }),
+
+    resendVerification: (email) => api.post('/auth/resend-verification', { email }),
+
+    logout: () => api.post('/auth/logout', {}),
+
     refresh: (refreshToken) => api.post('/auth/refresh', { refreshToken }),
 
     me: () => api.get('/auth/me'),
@@ -206,7 +226,11 @@ export const healthApi = {
 
 export const mediaApi = {
     storageStatus: () => api.get('/media/storage/status'),
-    presignedUpload: (data) => api.post('/media/presigned-upload', data),
+    uploadImage: (prefix, parentId, file) => request(`/media/uploads/${encodeURIComponent(prefix)}/${encodeURIComponent(parentId)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': file.type },
+        body: file,
+    }),
     propertyImages: (id) => api.get(`/properties/${id}/images`),
     addPropertyImage: (id, formData) => api.post(`/properties/${id}/images`, formData),
     updatePropertyImage: (id, imageId, data) => api.patch(`/properties/${id}/images/${imageId}`, data),
