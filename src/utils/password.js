@@ -8,11 +8,11 @@ const BCRYPT_MAX_BYTES = 72;
 const passwordSchema = z.string()
   .min(PASSWORD_MIN_LENGTH, `Password must be at least ${PASSWORD_MIN_LENGTH} characters`)
   .max(PASSWORD_MAX_LENGTH, `Password must not exceed ${PASSWORD_MAX_LENGTH} characters`)
-  .refine((password) => Buffer.byteLength(password, 'utf8') <= BCRYPT_MAX_BYTES, `Password must not exceed ${BCRYPT_MAX_BYTES} UTF-8 bytes`)
   .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
   .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
   .regex(/[0-9]/, 'Password must contain at least one number')
-  .regex(/[^A-Za-z0-9]/, 'Password must contain at least one special character');
+  .regex(/[^A-Za-z0-9]/, 'Password must contain at least one special character')
+  .refine((password) => Buffer.byteLength(password, 'utf8') <= BCRYPT_MAX_BYTES, `Password must not exceed ${BCRYPT_MAX_BYTES} UTF-8 bytes`);
 
 export const validatePasswordPolicy = (password) => {
   return passwordSchema.safeParse(password);
