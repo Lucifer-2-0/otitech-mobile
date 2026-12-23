@@ -199,6 +199,12 @@ export const authApi = {
 export const settingsApi = {
     list: () => api.get('/settings'),
 
+    email: () => api.get('/settings/email'),
+
+    saveEmail: (data) => api.post('/settings/email', data),
+
+    testEmail: (data) => api.post('/settings/email/test', data),
+
     get: (key) => api.get(`/settings/${key}`),
 
     getPublic: (keys) => {

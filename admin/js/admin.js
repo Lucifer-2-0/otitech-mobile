@@ -910,10 +910,59 @@ const renderSettings = async () => {
     if (!mainEl) return;
     const response = await settingsApi.list();
     const settings = response.data || [];
+    let emailSettings = null;
+    let emailSettingsError = '';
+    if (isAdmin()) {
+        try {
+            emailSettings = (await settingsApi.email()).data;
+        } catch (error) {
+            emailSettingsError = error.message || 'Email settings could not be loaded.';
+        }
+    }
     mainEl.innerHTML = `
         <section class="admin-page-toolbar"><div><p class="admin-eyebrow">PUBLIC CONTACT DETAILS</p><h2>Site settings</h2><p>Update the contact values used across the public website.</p></div></section>
         <section class="admin-settings-list">${settings.length ? settings.map((setting) => `
-            <form class="admin-setting-row" data-setting-form="${escapeHtml(setting.key)}"><div><h3>${escapeHtml(pretty(setting.key))}</h3><p>${escapeHtml(setting.description || setting.key)}</p></div><label class="admin-field"><span class="visually-hidden">${escapeHtml(pretty(setting.key))} value</span><textarea name="value" rows="2" required>${escapeHtml(setting.value)}</textarea></label><button class="btn btn-secondary" type="submit" ${isAdmin() ? '' : 'disabled'}>Save</button></form>`).join('') : '<div class="admin-empty-state"><h3>No site settings found</h3><p>Seed the database to create the starter settings.</p></div>'}</section>`;
+            <form class="admin-setting-row" data-setting-form="${escapeHtml(setting.key)}"><div><h3>${escapeHtml(pretty(setting.key))}</h3><p>${escapeHtml(setting.description || setting.key)}</p></div><label class="admin-field"><span class="visually-hidden">${escapeHtml(pretty(setting.key))} value</span><textarea name="value" rows="2" required>${escapeHtml(setting.value)}</textarea></label><button class="btn btn-secondary" type="submit" ${isAdmin() ? '' : 'disabled'}>Save</button></form>`).join('') : '<div class="admin-empty-state"><h3>No site settings found</h3><p>Seed the database to create the starter settings.</p></div>'}</section>
+        ${isAdmin() ? (emailSettings ? `
+        <section class="admin-email-settings" aria-labelledby="email-settings-title">
+            <article class="admin-panel admin-email-panel">
+                <header class="admin-email-heading">
+                    <div><p class="admin-eyebrow">EMAIL DELIVERY</p><h2 id="email-settings-title">Email settings</h2><p>Set the mailbox used for verification and enquiry emails.</p></div>
+                    <span class="admin-email-status ${emailSettings.passwordConfigured ? 'is-configured' : ''}" role="status">${emailSettings.passwordConfigured ? 'SMTP password saved' : 'SMTP password not set'}</span>
+                </header>
+                <form id="emailSettingsForm" class="admin-email-form">
+                    <div class="admin-email-grid">
+                        <section class="admin-email-group" aria-labelledby="email-sender-title">
+                            <h3 id="email-sender-title">Sender</h3>
+                            <label class="admin-field"><span>Sender name</span><input name="fromName" type="text" maxlength="100" required value="${escapeHtml(emailSettings.fromName || 'OTI-TECH')}"></label>
+                            <label class="admin-field"><span>Sender email</span><input name="fromAddress" type="email" maxlength="255" autocomplete="email" required value="${escapeHtml(emailSettings.fromAddress || '')}"><small>Use the SMTP login address if your provider requires sender matching.</small></label>
+                        </section>
+                        <section class="admin-email-group" aria-labelledby="email-smtp-title">
+                            <h3 id="email-smtp-title">SMTP connection</h3>
+                            <div class="admin-email-fields">
+                                <label class="admin-field"><span>SMTP host</span><input name="smtpHost" type="text" maxlength="253" autocomplete="url" required value="${escapeHtml(emailSettings.host || '')}" placeholder="mail.example.com"></label>
+                                <label class="admin-field"><span>Port</span><input name="smtpPort" type="number" min="1" max="65535" required value="${escapeHtml(emailSettings.port || 587)}"></label>
+                            </div>
+                            <label class="admin-field"><span>Connection security</span><select name="smtpEncryption"><option value="starttls" ${emailSettings.encryption === 'starttls' ? 'selected' : ''}>STARTTLS (usually port 587)</option><option value="smtps" ${emailSettings.encryption === 'smtps' ? 'selected' : ''}>Implicit TLS (usually port 465)</option></select></label>
+                            <div class="admin-email-fields">
+                                <label class="admin-field"><span>SMTP username</span><input name="smtpUsername" type="text" maxlength="255" autocomplete="username" value="${escapeHtml(emailSettings.username || '')}"></label>
+                                <label class="admin-field"><span>SMTP password</span><input name="smtpPassword" type="password" maxlength="500" autocomplete="new-password" value="" placeholder="${emailSettings.passwordConfigured ? 'Saved; leave blank to keep it' : 'Enter SMTP password'}"><small>The saved password is encrypted and never shown.</small></label>
+                            </div>
+                            ${emailSettings.passwordConfigured ? '<label class="admin-email-clear-password"><input name="clearSmtpPassword" type="checkbox"><span>Clear saved password and SMTP username</span></label>' : ''}
+                        </section>
+                    </div>
+                    <p class="admin-email-note">Save your settings first, then send a test email. The test uses the saved connection.</p>
+                    <div class="admin-email-actions"><button class="btn btn-primary" type="submit">Save email settings</button><span id="emailSettingsSaveStatus" role="status" aria-live="polite"></span></div>
+                </form>
+                <form id="emailTestForm" class="admin-email-test-form">
+                    <div><h3>Send a test email</h3><p>Check that the saved settings can submit a message.</p></div>
+                    <label class="admin-field"><span>Test recipient</span><input name="recipient" type="email" maxlength="255" autocomplete="email" placeholder="you@example.com" required></label>
+                    <button class="btn btn-secondary" type="submit">Send test</button>
+                    <span id="emailTestStatus" role="status" aria-live="polite"></span>
+                </form>
+            </article>
+        </section>` : `
+        <section class="admin-email-settings" aria-labelledby="email-settings-title"><article class="admin-panel admin-email-panel"><h2 id="email-settings-title">Email settings</h2><p class="admin-email-error" role="alert">${escapeHtml(emailSettingsError)}</p></article></section>`) : ''}`;
     mainEl.querySelectorAll('[data-setting-form]').forEach((form) => form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const data = new FormData(form);
@@ -925,6 +974,66 @@ const renderSettings = async () => {
         } catch (error) { showToast(error.message, 'error'); }
         finally { button.disabled = !isAdmin(); }
     }));
+
+    const emailForm = mainEl.querySelector('#emailSettingsForm');
+    emailForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const data = new FormData(emailForm);
+        const button = emailForm.querySelector('[type="submit"]');
+        const status = mainEl.querySelector('#emailSettingsSaveStatus');
+        button.disabled = true;
+        status.textContent = 'Saving…';
+        try {
+            const result = await settingsApi.saveEmail({
+                fromName: data.get('fromName').toString().trim(),
+                fromAddress: data.get('fromAddress').toString().trim(),
+                smtpHost: data.get('smtpHost').toString().trim(),
+                smtpPort: Number(data.get('smtpPort')),
+                smtpUsername: emailForm.querySelector('[name="clearSmtpPassword"]')?.checked ? '' : data.get('smtpUsername').toString().trim(),
+                smtpPassword: data.get('smtpPassword').toString(),
+                smtpEncryption: data.get('smtpEncryption').toString(),
+                clearSmtpPassword: Boolean(emailForm.querySelector('[name="clearSmtpPassword"]')?.checked),
+            });
+            const saved = result.data || {};
+            emailForm.querySelector('[name="smtpUsername"]').value = saved.username || '';
+            const password = emailForm.querySelector('[name="smtpPassword"]');
+            password.value = '';
+            password.placeholder = saved.passwordConfigured ? 'Saved; leave blank to keep it' : 'Enter SMTP password';
+            const clearPassword = emailForm.querySelector('[name="clearSmtpPassword"]');
+            if (clearPassword) clearPassword.checked = false;
+            const state = mainEl.querySelector('.admin-email-status');
+            state.textContent = saved.passwordConfigured ? 'SMTP password saved' : 'SMTP password not set';
+            state.classList.toggle('is-configured', Boolean(saved.passwordConfigured));
+            if (clearPassword && !saved.passwordConfigured) clearPassword.closest('label').remove();
+            status.textContent = result.message || 'Email settings saved.';
+            showToast(status.textContent);
+        } catch (error) {
+            status.textContent = error.message || 'Email settings could not be saved.';
+            showToast(status.textContent, 'error');
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    const emailTestForm = mainEl.querySelector('#emailTestForm');
+    emailTestForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const recipient = new FormData(emailTestForm).get('recipient').toString().trim();
+        const button = emailTestForm.querySelector('[type="submit"]');
+        const status = mainEl.querySelector('#emailTestStatus');
+        button.disabled = true;
+        status.textContent = 'Sending…';
+        try {
+            const result = await settingsApi.testEmail({ recipient });
+            status.textContent = result.message || 'Test email sent.';
+            showToast(status.textContent);
+        } catch (error) {
+            status.textContent = error.message || 'Test email failed. Check the saved SMTP settings.';
+            showToast(status.textContent, 'error');
+        } finally {
+            button.disabled = false;
+        }
+    });
 };
 
 

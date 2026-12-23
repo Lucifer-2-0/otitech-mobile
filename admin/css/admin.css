@@ -239,6 +239,27 @@ body[data-page="admin-login"] .admin-login-submit:focus-visible { background: #3
 .admin-setting-row h3 { margin: 0 0 .2rem; font-size: .95rem; }
 .admin-setting-row p { margin: 0; color: var(--admin-muted); font-size: .76rem; }
 .admin-setting-row .admin-field textarea { min-height: 2.7rem; }
+.admin-email-settings { margin-top: 1.35rem; }
+.admin-email-panel { display: grid; gap: 1.15rem; }
+.admin-email-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.admin-email-heading h2 { margin: 0 0 .35rem; font-size: 1.2rem; }
+.admin-email-heading p:not(.admin-eyebrow) { margin: 0; color: var(--admin-muted); font-size: .86rem; }
+.admin-email-status { flex: 0 0 auto; margin-top: .25rem; padding: .38rem .65rem; border: 1px solid var(--admin-line); border-radius: 999px; background: var(--admin-canvas); color: var(--admin-muted); font-size: .74rem; font-weight: 700; }
+.admin-email-status.is-configured { border-color: #c8e5d4; background: #eff8f2; color: #216944; }
+.admin-email-form { display: grid; gap: 1rem; }
+.admin-email-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.admin-email-group { display: grid; min-width: 0; align-content: start; gap: .8rem; }
+.admin-email-group h3 { margin: 0; padding-bottom: .55rem; border-bottom: 1px solid var(--admin-line); }
+.admin-email-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(115px, .45fr); gap: .8rem; }
+.admin-email-note { margin: 0; padding: .72rem .85rem; border-left: 3px solid var(--admin-violet); background: var(--admin-canvas); color: var(--admin-muted); font-size: .8rem; line-height: 1.5; }
+.admin-email-actions { display: flex; align-items: center; gap: .8rem; }
+.admin-email-actions [role="status"], .admin-email-test-form [role="status"] { color: var(--admin-muted); font-size: .8rem; }
+.admin-email-clear-password { display: flex; align-items: center; gap: .55rem; color: var(--admin-muted); font-size: .8rem; }
+.admin-email-clear-password input { accent-color: var(--admin-violet); }
+.admin-email-test-form { display: grid; grid-template-columns: minmax(170px, .8fr) minmax(200px, 1.4fr) auto; align-items: end; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--admin-line); }
+.admin-email-test-form h3 { margin: 0 0 .2rem; }
+.admin-email-test-form p { margin: 0; color: var(--admin-muted); font-size: .8rem; line-height: 1.45; }
+.admin-email-error { margin: 0; color: var(--admin-red); }
 .admin-toast { position: fixed; z-index: 60; right: 1.25rem; bottom: 1.25rem; max-width: min(420px, calc(100vw - 2.5rem)); padding: .85rem 1rem; border-radius: .7rem; background: #173f31; color: #fff; box-shadow: var(--admin-shadow); opacity: 0; pointer-events: none; transform: translateY(.65rem); transition: opacity .2s ease, transform .2s ease; }
 .admin-toast.is-visible { opacity: 1; transform: translateY(0); }
 .admin-toast[data-tone="error"] { background: #902432; }
@@ -273,6 +294,11 @@ body[data-page="admin-login"] .admin-login-submit:focus-visible { background: #3
     .admin-record-grid { grid-template-columns: 1fr; }
     .admin-setting-row { grid-template-columns: 1fr auto; }
     .admin-setting-row .admin-field { grid-column: 1 / -1; grid-row: 2; }
+    .admin-email-heading { display: grid; }
+    .admin-email-status { justify-self: start; }
+    .admin-email-grid { grid-template-columns: 1fr; }
+    .admin-email-test-form { grid-template-columns: 1fr; align-items: stretch; }
+    .admin-email-test-form > button { justify-self: start; }
     .admin-filter-form { align-items: stretch; flex-direction: column; }
     .admin-filter-form input, .admin-filter-form select { width: 100%; }
     .admin-filter-form .btn { align-self: flex-start; }
