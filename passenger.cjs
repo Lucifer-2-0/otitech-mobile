@@ -1,0 +1,1 @@
+import('./src/server.js').then(({ startServer }) => startServer()).catch((error) => { console.error(error); process.exitCode = 1; });
