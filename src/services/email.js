@@ -400,7 +400,7 @@ export const sendTestEmail = async (recipient) => {
   const safeRecipient = escapeHtml(recipient);
   const content = `
     <p style="margin:0 0 10px;color:#4b2398;font-size:12px;font-weight:700;letter-spacing:.04em;">EMAIL SETTINGS</p>
-    <h1 style="margin:0 0 18px;color:#24104f;font-size:27px;line-height:1.25;">Test email delivered</h1>
+    <h1 style="margin:0 0 18px;color:#24104f;font-size:27px;line-height:1.25;">Email settings are working</h1>
     <p style="margin:0 0 20px;color:#5d596b;font-size:15px;line-height:1.7;">Your OTI-TECH email settings are working. This confirms the saved SMTP settings can submit email.</p>
     <div style="padding:16px 18px;border:1px solid #e7e4ef;border-radius:9px;background:#fbfaff;">
       <p style="margin:0 0 6px;color:#77758a;font-size:12px;line-height:1.4;">TEST RECIPIENT</p>
