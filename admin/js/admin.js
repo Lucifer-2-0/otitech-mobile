@@ -6,7 +6,7 @@ import {
     propertiesApi,
     projectsApi,
     settingsApi,
-} from '../../js/api.js';
+} from '../../js/api.js?v=20261223-email-settings';
 import { supabase, getCurrentUser, signOut as supabaseSignOut, getSession } from '../../js/supabase.js';
 
 const Papa = window.Papa;
