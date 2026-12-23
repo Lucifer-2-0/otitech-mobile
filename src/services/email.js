@@ -1,36 +1,54 @@
+import { createHash } from 'node:crypto';
 import nodemailer from 'nodemailer';
 import config from '../config/index.js';
 import logger from '../config/logger.js';
+import { getEmailSettingsForDelivery } from './email-settings.js';
 
 let transporter = null;
+let transporterFingerprint = '';
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
 
-const getTransporter = () => {
-  if (!transporter && config.email.host && config.email.user && config.email.pass) {
-    transporter = nodemailer.createTransport({
-      host: config.email.host,
-      port: config.email.port,
-      secure: config.email.port === 465,
-      requireTLS: config.email.port !== 465,
-      tls: { rejectUnauthorized: true },
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 20000,
-      auth: {
-        user: config.email.user,
-        pass: config.email.pass,
-      },
-    });
+const sender = (settings) => ({ name: settings.fromName, address: settings.fromAddress });
+
+const getTransporter = async () => {
+  const settings = await getEmailSettingsForDelivery();
+  if (!settings.host) return { transport: null, settings };
+  if (Boolean(settings.username) !== Boolean(settings.password)) {
+    throw new Error('SMTP username and password must both be provided, or both be blank.');
   }
-  return transporter;
+
+  const fingerprint = createHash('sha256').update(JSON.stringify({
+    host: settings.host,
+    port: settings.port,
+    encryption: settings.encryption,
+    username: settings.username,
+    password: settings.password,
+  })).digest('hex');
+
+  if (transporter && transporterFingerprint === fingerprint) return { transport: transporter, settings };
+  if (transporter) transporter.close();
+
+  transporter = nodemailer.createTransport({
+    host: settings.host,
+    port: settings.port,
+    secure: settings.encryption === 'smtps',
+    requireTLS: settings.encryption === 'starttls',
+    tls: { rejectUnauthorized: true },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
+    ...(settings.username ? { auth: { user: settings.username, pass: settings.password } } : {}),
+  });
+  transporterFingerprint = fingerprint;
+  return { transport: transporter, settings };
 };
 
 export const sendEnquiryNotification = async (enquiry) => {
-  const t = getTransporter();
-  if (!t) {
+  const { transport, settings } = await getTransporter();
+  if (!transport) {
     logger.warn('Email transporter not configured, skipping notification');
     return;
   }
@@ -54,38 +72,33 @@ export const sendEnquiryNotification = async (enquiry) => {
     <p><small>Enquiry ID: ${enquiry.id} | Received: ${new Date(enquiry.createdAt).toLocaleString()}</small></p>
   `;
 
-  await t.sendMail({
-    from: config.email.from,
-    to: config.email.from,
+  await transport.sendMail({
+    from: sender(settings),
+    to: settings.fromAddress,
     subject: `New Enquiry: ${serviceLabels[enquiry.service] || 'Website enquiry'} - ${String(enquiry.name).replace(/[\r\n]/g, ' ').slice(0, 100)}`,
     html,
   });
 };
 
 export const sendContactEmail = async (to, subject, html) => {
-  const t = getTransporter();
-  if (!t) {
+  const { transport, settings } = await getTransporter();
+  if (!transport) {
     logger.warn('Email transporter not configured');
     return;
   }
 
-  await t.sendMail({
-    from: config.email.from,
-    to,
-    subject,
-    html,
-  });
+  await transport.sendMail({ from: sender(settings), to, subject, html });
 };
 
 export const sendVerificationEmail = async ({ email, fullName, token }) => {
-  const t = getTransporter();
-  if (!t) throw new Error('Email verification delivery is not configured');
+  const { transport, settings } = await getTransporter();
+  if (!transport) throw new Error('Email verification delivery is not configured');
   const verificationUrl = new URL('/seller/verify-email.html', config.siteUrl);
   verificationUrl.hash = new URLSearchParams({ token }).toString();
   const safeName = escapeHtml(fullName);
   const safeUrl = escapeHtml(verificationUrl.toString());
-  await t.sendMail({
-    from: config.email.from,
+  await transport.sendMail({
+    from: sender(settings),
     to: email,
     subject: 'Verify your OTI-TECH account',
     text: `Hello ${fullName}, verify your OTI-TECH account using this link: ${verificationUrl}`,
@@ -93,4 +106,18 @@ export const sendVerificationEmail = async ({ email, fullName, token }) => {
   });
 };
 
-export default { sendEnquiryNotification, sendContactEmail, sendVerificationEmail };
+export const sendTestEmail = async (recipient) => {
+  const { transport, settings } = await getTransporter();
+  if (!transport) throw new Error('SMTP is not configured. Save your email settings first.');
+  const safeRecipient = escapeHtml(recipient);
+  const html = `<p>Your OTI-TECH email settings are working.</p><p>This confirms the saved SMTP settings can submit email.</p><p>Test recipient: ${safeRecipient}</p>`;
+  await transport.sendMail({
+    from: sender(settings),
+    to: recipient,
+    subject: 'OTI-TECH email settings test',
+    text: 'Your OTI-TECH email settings are working. This confirms the saved SMTP settings can submit email.',
+    html,
+  });
+};
+
+export default { sendEnquiryNotification, sendContactEmail, sendVerificationEmail, sendTestEmail };

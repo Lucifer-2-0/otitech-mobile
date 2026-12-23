@@ -1,13 +1,15 @@
 import { Router } from 'express';
 import { getDb, isMysql } from '../config/database.js';
 import * as schema from '../models/schema.js';
-import { eq, inArray } from 'drizzle-orm';
+import { eq, inArray, notInArray } from 'drizzle-orm';
 import { validate, validateParams, validateQuery } from '../middleware/validate.js';
 import { z } from 'zod';
 import { authenticate, authorize } from '../middleware/auth.js';
+import { emailSettingKeys } from '../services/email-settings.js';
 
 const router = Router();
 const db = getDb();
+const isEmailSettingKey = (key) => emailSettingKeys.includes(key);
 
 const settingSchema = z.object({
   key: z.string().min(1).max(100),
@@ -45,7 +47,9 @@ router.get('/public', validateQuery(publicKeysSchema), async (req, res, next) =>
 
 router.get('/', authenticate, authorize('admin'), async (req, res, next) => {
   try {
-    const settings = await db.select().from(schema.siteSettings).orderBy(schema.siteSettings.key);
+    const settings = await db.select().from(schema.siteSettings)
+      .where(notInArray(schema.siteSettings.key, emailSettingKeys))
+      .orderBy(schema.siteSettings.key);
     res.json({ success: true, data: settings });
   } catch (err) {
     next(err);
@@ -54,6 +58,9 @@ router.get('/', authenticate, authorize('admin'), async (req, res, next) => {
 
 router.get('/:key', authenticate, authorize('admin'), validateParams(settingParamsSchema), async (req, res, next) => {
   try {
+    if (isEmailSettingKey(req.validatedParams.key)) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Setting not found' } });
+    }
     const result = await db.select().from(schema.siteSettings).where(eq(schema.siteSettings.key, req.validatedParams.key)).limit(1);
 
     if (!result[0]) {
@@ -71,6 +78,9 @@ router.get('/:key', authenticate, authorize('admin'), validateParams(settingPara
 
 router.post('/', authenticate, authorize('admin'), validate(settingSchema), async (req, res, next) => {
   try {
+    if (isEmailSettingKey(req.validatedBody.key)) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Setting not found' } });
+    }
     let setting;
     if (isMysql()) {
       await db.insert(schema.siteSettings).values(req.validatedBody).onDuplicateKeyUpdate({
@@ -93,6 +103,9 @@ router.post('/', authenticate, authorize('admin'), validate(settingSchema), asyn
 
 router.patch('/:key', authenticate, authorize('admin'), validateParams(settingParamsSchema), validate(settingUpdateSchema), async (req, res, next) => {
   try {
+    if (isEmailSettingKey(req.validatedParams.key)) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Setting not found' } });
+    }
     const updates = { ...req.validatedBody, updatedAt: new Date() };
     let result;
     if (isMysql()) {
@@ -119,6 +132,9 @@ router.patch('/:key', authenticate, authorize('admin'), validateParams(settingPa
 
 router.delete('/:key', authenticate, authorize('admin'), validateParams(settingParamsSchema), async (req, res, next) => {
   try {
+    if (isEmailSettingKey(req.validatedParams.key)) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Setting not found' } });
+    }
     await db.delete(schema.siteSettings).where(eq(schema.siteSettings.key, req.validatedParams.key));
     res.json({ success: true, message: 'Setting deleted' });
   } catch (err) {

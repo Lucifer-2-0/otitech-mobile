@@ -51,6 +51,7 @@ const config = {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
     from: process.env.EMAIL_FROM || 'OTI-TECH <noreply@otitech.com>',
+    settingsEncryptionKey: process.env.EMAIL_SETTINGS_ENCRYPTION_KEY,
   },
 
   whatsapp: {
