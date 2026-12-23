@@ -6,7 +6,7 @@ import {
     propertiesApi,
     projectsApi,
     settingsApi,
-} from '../../js/api.js?v=20261223-email-settings';
+} from '../../js/api.js?v=20261224-admin-fix';
 import { supabase, getCurrentUser, signOut as supabaseSignOut, getSession } from '../../js/supabase.js';
 
 const Papa = window.Papa;
@@ -243,7 +243,7 @@ const propertyCard = (property) => `
         <h3>${escapeHtml(property.title)}</h3><p class="admin-record-meta">${escapeHtml(pretty(property.type))} · ${escapeHtml(pretty(property.purpose))} · ${escapeHtml(property.location)}</p>
         ${property.seller ? `<p class="admin-record-meta">Seller: ${escapeHtml(property.seller.fullName)} · ${escapeHtml(property.seller.email)}</p>` : ''}
         <p class="admin-record-price">${escapeHtml(formatMoney(property.price, property.priceLabel))}</p>
-        <div class="admin-record-actions">${canEditRecords() ? `<button class="btn btn-secondary" type="button" data-action="edit-property" data-id="${property.id}">Edit</button><button class="btn btn-secondary" type="button" data-action="images-property" data-id="${property.id}">Images</button>` : ''}${isAdmin() && property.sellerId && property.reviewStatus === 'pending' ? `<button class="btn btn-primary" type="button" data-review-property="approve" data-id="${property.id}">Approve &amp; publish</button><button class="btn btn-danger" type="button" data-review-property="reject" data-id="${property.id}">Reject</button>` : ''}${isAdmin() ? `<button class="btn btn-danger" type="button" data-action="delete-property" data-id="${property.id}">Delete</button>` : ''}</div>
+        <div class="admin-record-actions">${canEditRecords() ? `<button class="btn btn-secondary" type="button" data-action="edit-property" data-id="${property.id}">Edit</button><button class="btn btn-secondary" type="button" data-action="images-property" data-id="${property.id}">Images</button>` : ''}${isAdmin() && property.sellerId && property.reviewStatus === 'pending' ? `<button class="btn btn-primary" type="button" data-review-property="approve" data-id="${property.id}">Approve &amp; publish</button><button class="btn btn-danger" type="button" data-review-property="reject" data-id="${property.id}">Reject</button>` : ''}${isAdmin() && property.sellerId && property.reviewStatus !== 'pending' ? `<button class="btn btn-secondary" type="button" data-review-property="pending" data-id="${property.id}">Move to pending review</button>` : ''}${isAdmin() ? `<button class="btn btn-danger" type="button" data-action="delete-property" data-id="${property.id}">Delete</button>` : ''}</div>
     </article>`;
 
 const projectCard = (project) => `
@@ -273,10 +273,16 @@ const renderProperties = async (location = '', reviewStatus = '') => {
     mainEl.querySelectorAll('[data-review-property]').forEach((button) => button.addEventListener('click', async () => {
         const decision = button.dataset.reviewProperty;
         if (decision === 'reject' && !await confirmAction('Reject this seller listing? The seller can edit and resubmit it.')) return;
+        if (decision === 'pending' && !await confirmAction('Move this listing to pending review? If it is published, it will be removed from public listings until approved again.')) return;
         button.disabled = true;
         try {
             const response = await adminApi.reviewProperty(button.dataset.id, decision);
-            showToast(response.message || (decision === 'approve' ? 'Listing approved and published.' : 'Listing rejected.'));
+            const fallbackMessage = {
+                approve: 'Listing approved and published.',
+                reject: 'Listing rejected.',
+                pending: 'Listing moved to pending review.',
+            }[decision];
+            showToast(response.message || fallbackMessage);
             await renderProperties(location, reviewStatus);
         } catch (error) {
             showToast(error.message, 'error');
