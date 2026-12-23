@@ -1,10 +1,12 @@
 import { Router } from 'express';
-import { propertyModel } from '../models/index.js';
+import { propertyModel, userModel } from '../models/index.js';
 import { validateQuery, validateParams, validate } from '../middleware/validate.js';
 import { z } from 'zod';
 import { authenticate, authorize } from '../middleware/auth.js';
 import { createImageRoutes } from './media.js';
 import { randomUUID } from 'node:crypto';
+import { sendListingStatusEmail } from '../services/email.js';
+import logger from '../config/logger.js';
 
 const router = Router();
 router.use('/:id/images', createImageRoutes('property'));
@@ -51,6 +53,32 @@ const makePropertySlug = (title) => {
   return `${base}-${randomUUID().slice(0, 8)}`;
 };
 
+const notifySellerOfListingStatus = async (property, status, req) => {
+  try {
+    const seller = await userModel.findById(property.sellerId);
+    if (!seller?.email) {
+      (req.logger || logger).warn({ propertyId: property.id, status }, 'Seller listing status email skipped because the seller email is unavailable');
+      return false;
+    }
+
+    await sendListingStatusEmail({
+      email: seller.email,
+      fullName: seller.fullName,
+      listingTitle: property.title,
+      status,
+    });
+    return true;
+  } catch (err) {
+    (req.logger || logger).warn({
+      propertyId: property.id,
+      status,
+      errorName: err.name,
+      errorCode: err.code,
+    }, 'Failed to send seller listing status email');
+    return false;
+  }
+};
+
 router.get('/mine', authenticate, authorize('seller'), async (req, res, next) => {
   try {
     const properties = await propertyModel.findOwnedBy(req.user.id);
@@ -69,7 +97,15 @@ router.post('/seller', authenticate, authorize('seller'), validate(sellerPropert
       reviewStatus: 'pending',
       isPublished: false,
     });
-    res.status(201).json({ success: true, data: property, message: 'Property submitted for admin review.' });
+    const notificationSent = await notifySellerOfListingStatus(property, 'pending', req);
+    res.status(201).json({
+      success: true,
+      data: property,
+      message: notificationSent
+        ? 'Property submitted for admin review. A confirmation email has been sent.'
+        : 'Property submitted for admin review, but the confirmation email could not be sent.',
+      notificationSent,
+    });
   } catch (err) {
     next(err);
   }
@@ -85,6 +121,7 @@ router.patch('/mine/:id', authenticate, authorize('seller'), validateParams(z.ob
     if (property.reviewStatus === 'approved' && property.isPublished) {
       return res.status(409).json({ success: false, error: { code: 'LISTING_LOCKED', message: 'Contact OTI-TECH to update a published listing.' } });
     }
+    const statusChanged = property.reviewStatus !== 'pending';
     const updated = await propertyModel.update(id, {
       ...req.validatedBody,
       reviewStatus: 'pending',
@@ -93,7 +130,19 @@ router.patch('/mine/:id', authenticate, authorize('seller'), validateParams(z.ob
       isPublished: false,
       publishedAt: null,
     });
-    res.json({ success: true, data: updated, message: 'Changes submitted for admin review.' });
+    const notificationSent = statusChanged
+      ? await notifySellerOfListingStatus(updated, 'pending', req)
+      : undefined;
+    res.json({
+      success: true,
+      data: updated,
+      message: statusChanged
+        ? notificationSent
+          ? 'Changes submitted for admin review. A confirmation email has been sent.'
+          : 'Changes submitted for admin review, but the confirmation email could not be sent.'
+        : 'Changes submitted for admin review.',
+      ...(statusChanged ? { notificationSent } : {}),
+    });
   } catch (err) {
     next(err);
   }
@@ -157,7 +206,7 @@ router.get('/:slug', validateParams(propertyParamsSchema), async (req, res, next
 });
 
 router.patch('/admin/:id/review', authenticate, authorize('admin'), validateParams(z.object({ id: z.coerce.number().int().positive() })), validate(z.object({
-  decision: z.enum(['approve', 'reject']),
+  decision: z.enum(['approve', 'reject', 'pending']),
 })), async (req, res, next) => {
   try {
     const id = req.validatedParams.id;
@@ -165,15 +214,39 @@ router.patch('/admin/:id/review', authenticate, authorize('admin'), validatePara
     if (!property || !property.sellerId) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Seller listing not found' } });
     }
-    const approved = req.validatedBody.decision === 'approve';
+    const status = req.validatedBody.decision;
+    const approved = status === 'approve';
+    const reviewStatus = status === 'approve' ? 'approved' : status === 'reject' ? 'rejected' : 'pending';
+    const statusChanged = property.reviewStatus !== reviewStatus;
+    const isPublished = approved;
+    const notificationNeeded = statusChanged || Boolean(property.isPublished) !== isPublished;
+    const reviewedAt = reviewStatus === 'pending' ? null : new Date();
     const updated = await propertyModel.update(id, {
-      reviewStatus: approved ? 'approved' : 'rejected',
-      reviewedAt: new Date(),
-      reviewedBy: req.user.id,
-      isPublished: approved,
-      publishedAt: approved ? new Date() : null,
+      reviewStatus,
+      reviewedAt,
+      reviewedBy: reviewStatus === 'pending' ? null : req.user.id,
+      isPublished,
+      publishedAt: isPublished ? new Date() : null,
     });
-    res.json({ success: true, data: updated, message: approved ? 'Listing approved and published.' : 'Listing rejected.' });
+    const notificationSent = notificationNeeded
+      ? await notifySellerOfListingStatus(updated, reviewStatus, req)
+      : undefined;
+    const statusMessage = reviewStatus === 'approved'
+      ? 'Listing approved and published.'
+      : reviewStatus === 'rejected'
+        ? 'Listing rejected.'
+        : 'Listing moved to pending review.';
+    const message = notificationNeeded
+      ? notificationSent
+        ? `${statusMessage} The seller has been notified by email.`
+        : `${statusMessage} The seller notification email could not be sent.`
+      : statusMessage;
+    res.json({
+      success: true,
+      data: updated,
+      message,
+      ...(notificationNeeded ? { notificationSent } : {}),
+    });
   } catch (err) {
     next(err);
   }
