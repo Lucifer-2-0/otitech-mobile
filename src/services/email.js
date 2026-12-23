@@ -13,6 +13,64 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character)
 
 const sender = (settings) => ({ name: settings.fromName, address: settings.fromAddress });
 
+const renderEmailTemplate = ({ preheader, content }) => `
+  <!doctype html>
+  <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>OTI-TECH</title>
+    </head>
+    <body style="margin:0;padding:0;background:#f6f5fa;color:#28243b;font-family:Arial,Helvetica,sans-serif;">
+      <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(preheader)}</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background:#f6f5fa;">
+        <tr>
+          <td align="center" style="padding:32px 14px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;border-collapse:separate;border-spacing:0;">
+              <tr>
+                <td style="padding:22px 28px;background:#24104f;border-radius:14px 14px 0 0;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td valign="middle" style="width:38px;height:38px;border-radius:9px;background:#fff;color:#24104f;text-align:center;font-size:15px;font-weight:800;letter-spacing:-.5px;">OT</td>
+                      <td valign="middle" style="padding-left:12px;color:#fff;">
+                        <div style="font-size:16px;font-weight:700;line-height:1.25;">OTI-TECH</div>
+                        <div style="margin-top:3px;color:#d8cfee;font-size:12px;line-height:1.3;">Property &amp; project services</div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:36px 34px 30px;background:#fff;">${content}</td>
+              </tr>
+              <tr>
+                <td style="padding:22px 28px;color:#77758a;text-align:center;">
+                  <p style="margin:0 0 6px;font-size:12px;line-height:1.5;">This is an automated message from OTI-TECH.</p>
+                  <p style="margin:0;color:#9895a6;font-size:11px;line-height:1.5;">&copy; OTI-TECH</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </body>
+  </html>
+`;
+
+const htmlToText = (html) => String(html || '')
+  .replace(/<\s*br\s*\/?>/gi, '\n')
+  .replace(/<\/(?:p|div|h[1-6]|tr|li)>/gi, '\n')
+  .replace(/<[^>]*>/g, '')
+  .replace(/&nbsp;/gi, ' ')
+  .replace(/&amp;/gi, '&')
+  .replace(/&lt;/gi, '<')
+  .replace(/&gt;/gi, '>')
+  .replace(/&quot;/gi, '"')
+  .replace(/&#39;/gi, "'")
+  .replace(/[ \t]+\n/g, '\n')
+  .replace(/\n{3,}/g, '\n\n')
+  .trim();
+
 const getTransporter = async () => {
   const settings = await getEmailSettingsForDelivery();
   if (!settings.host) return { transport: null, settings };
@@ -60,34 +118,72 @@ export const sendEnquiryNotification = async (enquiry) => {
     project_support: 'Project Support',
   };
 
-  const html = `
-    <h2>New Enquiry Received</h2>
-    <p><strong>Name:</strong> ${escapeHtml(enquiry.name)}</p>
-    <p><strong>Phone:</strong> ${escapeHtml(enquiry.phone)}</p>
-    <p><strong>Email:</strong> ${escapeHtml(enquiry.email || 'Not provided')}</p>
-    <p><strong>Service:</strong> ${escapeHtml(serviceLabels[enquiry.service] || enquiry.service)}</p>
-    <p><strong>Message:</strong></p>
-    <p>${escapeHtml(enquiry.message).replace(/\r?\n/g, '<br>')}</p>
-    <hr>
-    <p><small>Enquiry ID: ${enquiry.id} | Received: ${new Date(enquiry.createdAt).toLocaleString()}</small></p>
+  const safeName = escapeHtml(enquiry.name);
+  const safePhone = escapeHtml(enquiry.phone);
+  const safeEmail = escapeHtml(enquiry.email || 'Not provided');
+  const safeService = escapeHtml(serviceLabels[enquiry.service] || enquiry.service);
+  const subjectService = String(serviceLabels[enquiry.service] || enquiry.service || 'Website enquiry')
+    .replace(/[\r\n]+/g, ' ')
+    .slice(0, 80);
+  const subjectName = String(enquiry.name || 'Website visitor').replace(/[\r\n]+/g, ' ').slice(0, 100);
+  const safeMessage = escapeHtml(enquiry.message).replace(/\r?\n/g, '<br>');
+  const receivedAt = new Date(enquiry.createdAt).toLocaleString();
+  const safeReceivedAt = escapeHtml(receivedAt);
+  const safeId = escapeHtml(enquiry.id);
+  const content = `
+    <p style="margin:0 0 10px;color:#4b2398;font-size:12px;font-weight:700;letter-spacing:.04em;">WEBSITE ENQUIRY</p>
+    <h1 style="margin:0 0 20px;color:#24104f;font-size:27px;line-height:1.25;">New enquiry received</h1>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+      <tr><td style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#77758a;font-size:13px;">Name</td><td align="right" style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#28243b;font-size:14px;font-weight:700;">${safeName}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#77758a;font-size:13px;">Phone</td><td align="right" style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#28243b;font-size:14px;font-weight:700;">${safePhone}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#77758a;font-size:13px;">Email</td><td align="right" style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#28243b;font-size:14px;font-weight:700;">${safeEmail}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#77758a;font-size:13px;">Service</td><td align="right" style="padding:9px 0;border-bottom:1px solid #eeeaf4;color:#28243b;font-size:14px;font-weight:700;">${safeService}</td></tr>
+    </table>
+    <div style="margin:22px 0 18px;padding:16px 18px;border:1px solid #e7e4ef;border-radius:9px;background:#fbfaff;">
+      <p style="margin:0 0 8px;color:#77758a;font-size:12px;font-weight:700;letter-spacing:.04em;">MESSAGE</p>
+      <p style="margin:0;color:#3d3950;font-size:15px;line-height:1.7;">${safeMessage}</p>
+    </div>
+    <p style="margin:0;color:#9895a6;font-size:11px;line-height:1.5;">Enquiry ${safeId} · Received ${safeReceivedAt}</p>
   `;
+  const html = renderEmailTemplate({ preheader: `New enquiry from ${enquiry.name}`, content });
+  const text = [
+    'New enquiry received',
+    '',
+    `Name: ${String(enquiry.name)}`,
+    `Phone: ${String(enquiry.phone)}`,
+    `Email: ${String(enquiry.email || 'Not provided')}`,
+    `Service: ${serviceLabels[enquiry.service] || enquiry.service}`,
+    '',
+    'Message:',
+    String(enquiry.message),
+    '',
+    `Enquiry ID: ${enquiry.id} | Received: ${receivedAt}`,
+  ].join('\n');
 
   await transport.sendMail({
     from: sender(settings),
     to: settings.fromAddress,
-    subject: `New Enquiry: ${serviceLabels[enquiry.service] || 'Website enquiry'} - ${String(enquiry.name).replace(/[\r\n]/g, ' ').slice(0, 100)}`,
+    subject: `New Enquiry: ${subjectService} - ${subjectName}`,
+    text,
     html,
   });
 };
 
-export const sendContactEmail = async (to, subject, html) => {
+export const sendContactEmail = async (to, subject, html, text) => {
   const { transport, settings } = await getTransporter();
   if (!transport) {
     logger.warn('Email transporter not configured');
     return;
   }
 
-  await transport.sendMail({ from: sender(settings), to, subject, html });
+  const content = String(html || '<p style="margin:0;color:#5d596b;font-size:15px;line-height:1.7;">There is no message content to display.</p>');
+  await transport.sendMail({
+    from: sender(settings),
+    to,
+    subject: String(subject || 'Message from OTI-TECH').replace(/[\r\n]+/g, ' ').slice(0, 180),
+    text: String(text || htmlToText(content)),
+    html: renderEmailTemplate({ preheader: subject || 'Message from OTI-TECH', content }),
+  });
 };
 
 export const sendListingStatusEmail = async ({ email, fullName, listingTitle, status }) => {
@@ -302,13 +398,31 @@ export const sendTestEmail = async (recipient) => {
   const { transport, settings } = await getTransporter();
   if (!transport) throw new Error('SMTP is not configured. Save your email settings first.');
   const safeRecipient = escapeHtml(recipient);
-  const html = `<p>Your OTI-TECH email settings are working.</p><p>This confirms the saved SMTP settings can submit email.</p><p>Test recipient: ${safeRecipient}</p>`;
+  const content = `
+    <p style="margin:0 0 10px;color:#4b2398;font-size:12px;font-weight:700;letter-spacing:.04em;">EMAIL SETTINGS</p>
+    <h1 style="margin:0 0 18px;color:#24104f;font-size:27px;line-height:1.25;">Test email delivered</h1>
+    <p style="margin:0 0 20px;color:#5d596b;font-size:15px;line-height:1.7;">Your OTI-TECH email settings are working. This confirms the saved SMTP settings can submit email.</p>
+    <div style="padding:16px 18px;border:1px solid #e7e4ef;border-radius:9px;background:#fbfaff;">
+      <p style="margin:0 0 6px;color:#77758a;font-size:12px;line-height:1.4;">TEST RECIPIENT</p>
+      <p style="margin:0;color:#24104f;font-size:15px;font-weight:700;line-height:1.5;">${safeRecipient}</p>
+    </div>
+    <p style="margin:18px 0 0;color:#77758a;font-size:13px;line-height:1.6;">You received this message because an administrator sent a test from the OTI-TECH email settings.</p>
+  `;
   await transport.sendMail({
     from: sender(settings),
     to: recipient,
     subject: 'OTI-TECH email settings test',
-    text: 'Your OTI-TECH email settings are working. This confirms the saved SMTP settings can submit email.',
-    html,
+    text: [
+      'Your OTI-TECH email settings are working.',
+      'This confirms the saved SMTP settings can submit email.',
+      '',
+      `Test recipient: ${String(recipient)}`,
+      'You received this message because an administrator sent a test from the OTI-TECH email settings.',
+    ].join('\n'),
+    html: renderEmailTemplate({
+      preheader: 'Your OTI-TECH email settings are working.',
+      content,
+    }),
   });
 };
 
